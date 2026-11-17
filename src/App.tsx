@@ -1,4 +1,6 @@
 import { FormEvent, useMemo, useState } from "react";
+// Importa el módulo de inventario para poder mostrarlo dentro de Mercasoft.
+import InventoryModule from "./features/inventory/InventoryModule";
 
 type View =
   | "home"
@@ -12,7 +14,8 @@ type View =
   | "confirm"
   | "order-detail"
   | "report"
-  | "profile";
+  | "profile"
+  | "inventory"; // Nueva pantalla añadida al sistema de navegación.
 
 type Supplier = {
   id: number;
@@ -47,6 +50,7 @@ const icons = {
   pencil: `${A}/8cdc6.svg`,
   back: `${A}/4cbb2.svg`,
   info: `${A}/000a3.svg`,
+  inventory: `${A}/inventory-box.svg`, // Icono del nuevo acceso en el menú principal.
   send: `${A}/35531.svg`,
   calendar: `${A}/c9f72.svg`,
   check: `${A}/62bb9.svg`,
@@ -153,6 +157,8 @@ function Navigation({ active, go }: { active: string; go: (view: View) => void }
     { key: "home", view: "home", label: "Inicio", icon: icons.home },
     { key: "suppliers", view: "suppliers", label: "Proveedores", icon: icons.suppliers },
     { key: "orders", view: "orders", label: "Compras", icon: icons.orders },
+    // Este elemento agrega Inventario a la navegación principal.
+    { key: "inventory", view: "inventory", label: "Inventario", icon: icons.inventory },
     { key: "profile", view: "profile", label: "Perfil", icon: icons.profile },
   ];
   return (
@@ -198,7 +204,7 @@ function Search({
 }
 
 function Status({ value }: { value: string }) {
-  const slug = value.toLowerCase().replaceAll(" ", "-");
+  const slug = value.toLowerCase().replace(/ /g, "-");
   return (
     <span className={`status status-${slug}`}>
       <i />
@@ -211,10 +217,12 @@ function Tabs({
   values,
   current,
   setCurrent,
+  counts,
 }: {
   values: string[];
   current: string;
   setCurrent: (v: string) => void;
+  counts?: Record<string, number>;
 }) {
   return (
     <div className="tabs">
@@ -225,6 +233,7 @@ function Tabs({
           onClick={() => setCurrent(value)}
         >
           {value}
+          {counts && <span>{counts[value] ?? 0}</span>}
         </button>
       ))}
     </div>
@@ -283,6 +292,11 @@ function SuppliersPage({
     const matchesQuery = `${s.name} ${s.nit}`.toLowerCase().includes(query.toLowerCase());
     return matchesQuery && (filter === "Todos" || (filter === "Activos" ? s.active : !s.active));
   });
+  const supplierCounts = {
+    Todos: suppliers.length,
+    Activos: suppliers.filter((supplier) => supplier.active).length,
+    Inactivos: suppliers.filter((supplier) => !supplier.active).length,
+  };
   return (
     <>
       <BrandHeader title="Proveedores" color="#431675" />
@@ -296,6 +310,7 @@ function SuppliersPage({
             values={["Todos", "Activos", "Inactivos"]}
             current={filter}
             setCurrent={setFilter}
+            counts={supplierCounts}
           />
         </div>
         <div className="section-summary">
@@ -589,6 +604,14 @@ function OrdersPage({
       `${o.id} ${o.supplier}`.toLowerCase().includes(query.toLowerCase()) &&
       (filter === "Todos" || o.status === filter),
   );
+  const orderCounts = {
+    Todos: orders.length,
+    Borrador: orders.filter((order) => order.status === "Borrador").length,
+    Enviada: orders.filter((order) => order.status === "Enviada").length,
+    "Recibida parcialmente": orders.filter((order) => order.status === "Recibida parcialmente")
+      .length,
+    Cerrada: orders.filter((order) => order.status === "Cerrada").length,
+  };
   return (
     <>
       <BrandHeader title="Órdenes de compra" />
@@ -602,6 +625,7 @@ function OrdersPage({
             values={["Todos", "Borrador", "Enviada", "Recibida parcialmente", "Cerrada"]}
             current={filter}
             setCurrent={setFilter}
+            counts={orderCounts}
           />
         </div>
         <div className="success-banner">✓ OC-0001 guardada como borrador · 09:40</div>
@@ -1103,6 +1127,15 @@ export default function App() {
       return <OrdersPage orders={orders} go={setView} selectOrder={setSelectedOrder} />;
     if (view === "order-new") return <NewOrder suppliers={suppliers} go={setView} />;
     if (view === "products") return <ProductsPage go={setView} />;
+    // Cuando el usuario elige Inventario, carga su módulo en modo integrado.
+    if (view === "inventory")
+      return (
+        <InventoryModule
+          mode="native"
+          onExit={() => setView("home")}
+          onProfile={() => setView("profile")}
+        />
+      );
     if (view === "confirm")
       return (
         <ConfirmOrder

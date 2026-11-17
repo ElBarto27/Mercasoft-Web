@@ -1,1182 +1,1274 @@
+/* Carga Tailwind CSS para disponer de sus estilos base y utilidades en la aplicación. */
 @import "tailwindcss";
 
+/* Fuentes Inter utilizadas para conservar la misma tipografía en toda la aplicación. */
 @font-face {
-  font-family: "Inter:Regular";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 400;
+  font-family: "Inter:Regular"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
+  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
+  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
+  font-weight: 400; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 @font-face {
-  font-family: "Inter:Medium";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 500;
+  font-family: "Inter:Medium"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
+  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
+  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
+  font-weight: 500; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 @font-face {
-  font-family: "Inter:Semi Bold";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 600;
+  font-family: "Inter:Semi Bold"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
+  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
+  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
+  font-weight: 600; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 @font-face {
-  font-family: "Inter:Bold";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 700;
+  font-family: "Inter:Bold"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
+  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
+  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
+  font-weight: 700; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 
 :root {
-  color: #172d43;
-  background: #e8edf3;
-  font-family: "Inter:Regular", Inter, Arial, sans-serif;
-  font-size: 14px;
-  font-synthesis: none;
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: #e8edf3; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  font-family: "Inter:Regular", Inter, Arial, sans-serif; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
+  font-size: 14px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  font-synthesis: none; /* Controla si el navegador puede inventar variantes de fuente que no se cargaron. */
 }
 
+/* Valores base del documento: colores, tipografía y reglas comunes para controles y textos. */
 @layer base {
   body {
-    min-width: 320px;
-    min-height: 100dvh;
-    background: #e8edf3;
+    min-width: 320px; /* Establece un ancho mínimo; evita que el elemento se comprima por debajo de ese tamaño. */
+    min-height: 100dvh; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+    background: #e8edf3; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
   }
   button,
   input,
   select {
-    font: inherit;
+    font: inherit; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
   }
   button {
-    cursor: pointer;
+    cursor: pointer; /* Cambia el cursor al pasar sobre el elemento para indicar si se puede usar o está deshabilitado. */
   }
   h1,
   h2,
   h3,
   p {
-    margin: 0;
+    margin: 0; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
   }
 }
 
+/* Apariencia uniforme de las barras de desplazamiento. */
 * {
-  scrollbar-width: thin;
-  scrollbar-color: #c9d3df transparent;
+  scrollbar-width: thin; /* Cambia el grosor de la barra de desplazamiento. */
+  scrollbar-color: #c9d3df transparent; /* Define los colores del control y la pista de desplazamiento del navegador. */
 }
+
+/* CONTENEDOR DE PANTALLA: estructura general que envuelve la vista activa (Inicio, Proveedores, Compras o Inventario). */
 .app-shell {
-  min-height: 100dvh;
-  display: flex;
+  min-height: 100dvh; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
 }
+/* ÁREA PRINCIPAL VISIBLE: contiene la pantalla activa; las tarjetas propias de Inventario se diseñan en features/inventory/inventory.css. */
 .screen {
-  width: 100%;
-  min-height: 100dvh;
-  background: #f3f5f8;
-  padding-bottom: 82px;
+  width: 100%; /* Ocupa todo el ancho disponible para que la pantalla no quede limitada horizontalmente. */
+  min-height: 100dvh; /* Hace que la pantalla mida al menos todo el alto visible del navegador. */
+  background: #f3f8f4; /* Pinta el fondo de la zona principal con un gris claro. */
+  padding-bottom: 82px; /* Reserva espacio inferior para que la barra de navegación fija no tape el contenido. */
 }
+/* ENCABEZADO DE CADA VISTA: logo, título y botón de volver; no es la tarjeta individual de un producto. */
 .brand-header {
-  height: 104px;
-  padding: 13px 20px 0;
-  color: white;
-  display: flex;
-  flex-direction: column;
+  height: 104px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  padding: 13px 20px 0; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  color: rgb(255, 255, 255); /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
 }
 .brand {
-  height: 32px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "Inter:Bold";
-  font-size: 13px;
+  height: 32px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  font-family: "Inter:Bold"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
+  font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .brand img,
 .nav-brand img {
-  width: 17px;
-  height: 17px;
-  filter: brightness(0) invert(1);
+  width: 17px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 17px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  filter: brightness(0) invert(1); /* Aplica un efecto visual al elemento, por ejemplo invertir los colores de un ícono para hacerlo blanco. */
 }
 .page-title {
-  min-height: 55px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  min-height: 55px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .page-title h1 {
-  font: 700 23px/1.15 "Inter:Bold";
+  font: 700 23px/1.15 "Inter:Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
 .icon-button {
-  width: 22px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  background: none;
+  width: 22px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 30px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  padding: 0; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: none; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .icon-button img {
-  width: 21px;
-  height: 21px;
-  filter: brightness(0) invert(1);
+  width: 21px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 21px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  filter: brightness(0) invert(1); /* Aplica un efecto visual al elemento, por ejemplo invertir los colores de un ícono para hacerlo blanco. */
 }
+
+/* CONTENIDO DE LA VISTA ACTIVA: área donde se colocan formularios, listados y tarjetas debajo del encabezado. */
 .page-content {
-  width: min(100%, 1160px);
-  margin: 0 auto;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  width: min(100%, 1160px); /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  margin: 0 auto; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
+  padding: 16px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
+
+/* ACCIONES Y FILTROS DE LISTADOS: por ejemplo, Nuevo proveedor, Nueva orden, búsqueda y pestañas de estado. */
 .toolbar {
-  display: grid;
-  gap: 8px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
+/* BOTONES DE ACCIÓN: base compartida por acciones como Cancelar, Guardar y crear órdenes. */
 .button {
-  min-height: 44px;
-  border-radius: 7px;
-  border: 1px solid #d4deea;
-  background: white;
-  padding: 0 18px;
-  color: #172d43;
-  font: 600 13px "Inter:Semi Bold";
-  transition:
+  min-height: 44px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  border-radius: 7px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  border: 1px solid #d4deea; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  padding: 0 18px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font: 600 13px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
+  transition: /* Anima suavemente los cambios de transform y filter en lugar de aplicarlos de golpe. */
     transform 0.15s,
     filter 0.15s;
 }
+/* ESTADO HOVER DEL BOTÓN: al pasar el cursor, lo oscurece y lo eleva ligeramente. */
 .button:hover {
-  filter: brightness(0.97);
-  transform: translateY(-1px);
+  filter: brightness(0.97); /* Aplica un efecto visual al elemento, por ejemplo invertir los colores de un ícono para hacerlo blanco. */
+  transform: translateY(-1px); /* Aplica una transformación visual, por ejemplo elevar ligeramente el botón al pasar el cursor. */
 }
 .button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-  transform: none;
+  cursor: not-allowed; /* Cambia el cursor al pasar sobre el elemento para indicar si se puede usar o está deshabilitado. */
+  opacity: 0.5; /* Controla la opacidad; un valor menor hace que el elemento se vea más transparente. */
+  transform: none; /* Aplica una transformación visual, por ejemplo elevar ligeramente el botón al pasar el cursor. */
 }
+/* ASPECTO DE BOTONES PRINCIPALES: reutilizado en “Nueva orden”, “Guardar proveedor/cambios”, “Enviar para aprobación” y otras acciones principales. */
 .button.primary {
-  background: #7a1e3a;
-  border-color: #bb0bb3;
+  border: 1px solid #27833b;
   color: white;
+  background: #27833b;
+  box-shadow: 0 5px 14px rgb(39 131 59 / 17%);
+  /*background: #7a1e3a;  Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  /*border-color: #bb0bb3; /* Cambia el color del borde existente sin alterar su grosor ni su forma. */
+  /*color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
+/* BOTÓN “+ Nuevo proveedor” en el listado de proveedores. */
 .button-purple {
-  background: #8900d9;
-  border-color: #bb0bb3;
+  border: 1px solid #27833b;
   color: white;
+  background: #27833b;
+  box-shadow: 0 5px 14px rgb(39 131 59 / 17%);
+  
+  /*background: #8900d9; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  /*border-color: #bb0bb3; /* Cambia el color del borde existente sin alterar su grosor ni su forma. */
+  /*color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .button.success {
-  background: #00cc24;
-  border-color: #2469b3;
-  color: white;
+  background: #00cc24; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border-color: #2469b3; /* Cambia el color del borde existente sin alterar su grosor ni su forma. */
+  color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .button.full,
 .add-product {
-  width: 100%;
+  width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
 }
 .search {
-  height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  background: white;
-  border: 1px solid #dce3eb;
-  border-radius: 8px;
+  height: 44px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  padding: 0 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border: 1px solid #27833b; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
 }
 .search img {
-  width: 18px;
-  height: 18px;
+  width: 18px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 18px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .search input {
-  width: 100%;
-  outline: none;
-  border: 0;
-  color: #172d43;
-  background: transparent;
+  width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  outline: none; /* Define el contorno exterior, útil para indicar el foco sin cambiar el tamaño del elemento. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: transparent; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin-bottom: 20px;
+  padding: 5px;
+  border: 1px solid #e0e6eb;
+  border-radius: 13px;
+  background: #edf1f5; 
+  /*display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  /*flex-wrap: wrap; /* Permite o impide que elementos flex pasen a una nueva línea cuando falta espacio. */
+  /*gap: 7px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .tabs button {
-  flex: 1 1 100px;
-  min-height: 34px;
-  border: 1px solid #d6dfe9;
-  border-radius: 7px;
-  background: white;
-  color: #627387;
-  font: 600 11px "Inter:Semi Bold";
-  padding: 5px 8px;
+  display: inline-flex;
+  flex-shrink: 0;
+  min-height: 39px;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9px;
+  color: #68788a;
+  background: transparent;
+  font: 650 12px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
+  /*flex: 1 1 100px; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  /*min-height: 34px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  /*border: 1px solid #d6dfe9; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  /*border-radius: 7px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  /*background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  /*color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  
+  /*padding: 5px 8px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
 }
 .tabs button.selected {
-  background: #123151;
-  border-color: #123151;
-  color: white;
+  color: #1f672f;
+  background: white;
+  box-shadow: 0 2px 8px rgb(31 45 61 / 8%);
 }
+.tabs button span {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 20px;
+  color: #4b6172;
+  background: #edf1f5;
+  font-size: 10px;
+}
+
+/* RESUMEN Y CUADRÍCULA: encabezados con conteos y distribución de tarjetas en Proveedores y Compras. */
 .section-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 24px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  min-height: 24px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
 }
 .section-summary h2 {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 16px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  font-weight: 600; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 .section-summary span {
-  color: #627387;
-  font-size: 11px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .responsive-grid {
-  display: grid;
-  gap: 10px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
+
+/* BASE DE TARJETAS: fondo, borde y esquinas comunes a tarjetas de proveedor, orden, detalle e historial. */
 .card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e0e6eb;
+  border-radius: 15px;
   background: white;
-  border: 1px solid #d6dfe9;
-  border-radius: 11px;
+  box-shadow: 0 4px 15px rgb(25 48 30 / 4%);
+  /*background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  /*border: 1px solid #27833b; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  /*border-radius: 11px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
 }
+/* CAJA DE CADA PROVEEDOR en la pantalla Proveedores: datos de contacto, categoría y estado. */
 .supplier-card {
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding: 14px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .supplier-id {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .supplier-id h3 {
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 14px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  font-weight: 400; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 .supplier-id p,
 .muted {
-  color: #627387;
-  font-size: 12px;
-  margin-top: 3px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  margin-top: 3px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
 }
 .initials {
-  flex: 0 0 34px;
-  height: 34px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  background: #eaf2fc;
-  color: #431675;
-  font: 700 12px "Inter:Bold";
+  flex: 0 0 34px; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  height: 34px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  place-items: center; /* Alinea los elementos de la cuadrícula en ambos ejes dentro de sus celdas. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #431675; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font: 700 12px "Inter:Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
 .supplier-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .supplier-meta p {
-  color: #627387;
-  margin-bottom: 4px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  margin-bottom: 4px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
 }
 .supplier-meta strong {
-  font-weight: 400;
+  font-weight: 400; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 .status {
-  width: max-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 20px;
-  background: #eef1f5;
-  color: #647183;
-  font: 600 10px "Inter:Semi Bold";
-  white-space: nowrap;
+  width: max-content; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  display: inline-flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 5px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  padding: 4px 8px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border-radius: 20px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: #eef1f5; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #647183; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font: 600 10px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
+  white-space: nowrap; /* Controla si el texto puede saltar de línea; nowrap mantiene el texto en una sola línea. */
 }
 .status i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
+  width: 5px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 5px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  border-radius: 50%; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: currentColor; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .status-activo,
 .status-cerrada,
 .status-recibida {
-  color: #22734e;
-  background: #e9f5ee;
+  color: #22734e; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: #e9f5ee; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .status-enviada,
 .status-pendiente {
-  color: #2469b3;
-  background: #eaf2fc;
+  color: #2469b3; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .status-recibida-parcialmente {
-  color: #85551c;
-  background: #fff6e7;
+  color: #85551c; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: #fff6e7; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .card-actions {
-  border-top: 1px solid #dce3eb;
-  padding-top: 9px;
-  display: flex;
-  justify-content: space-between;
+  border-top: 1px solid #dce3eb; /* Dibuja o quita el borde superior; suele separar acciones o secciones. */
+  padding-top: 9px; /* Añade espacio interior encima del contenido; lo separa del borde superior. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
 }
+/* BOTONES DENTRO DE CAJAS: “Ver detalles/Editar” en proveedores y acciones de órdenes en borrador. */
 .card-actions button,
 .order-total button {
-  border: 0;
-  background: none;
-  color: #431675;
-  font: 600 12px "Inter:Semi Bold";
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: none; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #431675; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font: 600 12px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 5px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .card-actions img {
-  width: 14px;
-  height: 14px;
+  width: 14px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 14px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .empty {
-  padding: 40px;
-  color: #627387;
-  text-align: center;
-  border: 1px dashed #b8c5d3;
-  border-radius: 12px;
+  padding: 40px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  text-align: center; /* Alinea horizontalmente el texto dentro del elemento. */
+  border: 1px dashed #b8c5d3; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 12px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
 }
+
+/* FORMULARIOS DE PROVEEDOR Y COMPRA: afecta cajas de texto, listas desplegables, opciones y avisos. */
 .form-page {
-  gap: 16px;
+  gap: 16px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .form-page h2 {
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 15px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  font-weight: 400; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 .form-grid {
-  display: grid;
-  gap: 10px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .field {
-  border: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-  padding: 0;
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 5px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  min-width: 0; /* Establece un ancho mínimo; evita que el elemento se comprima por debajo de ese tamaño. */
+  padding: 0; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
 }
 .field > span,
 .field legend {
-  font: 600 12px "Inter:Semi Bold";
+  font: 600 12px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
 .field input,
 .field select {
-  width: 100%;
-  height: 38px;
-  border: 1px solid #d6dfe9;
-  border-radius: 7px;
-  background: white;
-  padding: 0 11px;
-  color: #172d43;
-  outline-color: #2469b3;
+  width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 38px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  border: 1px solid #d6dfe9; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 7px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  padding: 0 11px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  outline-color: #2469b3; /* Cambia el color del contorno de foco que aparece al interactuar con el control. */
 }
 .field small {
-  font-size: 10px;
+  font-size: 10px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .valid {
-  color: #22734e;
+  color: #22734e; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .segmented {
-  display: flex;
-  gap: 8px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .segmented button {
-  flex: 1;
-  height: 38px;
-  border: 1px solid #d6dfe9;
-  border-radius: 7px;
-  background: white;
-  color: #627387;
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  height: 38px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  border: 1px solid #d6dfe9; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 7px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .segmented button.selected {
-  background: #edd9d4;
-  color: #7a1e3a;
-  border-color: #bbb;
+  background: #edd9d4; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #7a1e3a; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  border-color: #bbb; /* Cambia el color del borde existente sin alterar su grosor ni su forma. */
 }
 .segmented button.selected.blue {
-  background: #eaf2fc;
-  color: #2469b3;
-  border-color: #2469b3;
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #2469b3; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  border-color: #2469b3; /* Cambia el color del borde existente sin alterar su grosor ni su forma. */
 }
 .warning {
-  padding: 12px;
-  border: 1px solid #ebd4af;
-  background: #fff6e7;
-  color: #85551c;
-  border-radius: 10px;
-  font-size: 11px;
+  padding: 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 1px solid #ebd4af; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: #fff6e7; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #85551c; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  border-radius: 10px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .warning strong {
-  display: block;
-  font-size: 12px;
-  margin-bottom: 8px;
+  display: block; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  margin-bottom: 8px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
 }
 .warning p {
-  line-height: 1.4;
-  margin-bottom: 8px;
+  line-height: 1.4; /* Controla la altura de cada línea de texto y la separación vertical entre líneas. */
+  margin-bottom: 8px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
 }
 .warning label {
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-weight: 600; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .notice {
-  min-height: 50px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 8px;
-  background: #eaf2fc;
-  color: #123151;
-  font-size: 11px;
-  line-height: 1.4;
+  min-height: 50px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  padding: 10px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #123151; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  line-height: 1.4; /* Controla la altura de cada línea de texto y la separación vertical entre líneas. */
 }
 .notice.green {
-  background: #dff7d2;
+  background: #dff7d2; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .notice img {
-  width: 16px;
-  height: 16px;
+  width: 16px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 16px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 2px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  margin-top: 2px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
 }
 .form-actions .secondary {
-  flex: 0 1 150px;
+  flex: 0 1 150px; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
 }
+/* BOTÓN DE GUARDAR/ENVIAR al final de formularios: “Guardar proveedor/cambios” o “Enviar para aprobación”. */
 .form-actions .primary {
-  flex: 1;
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
 }
+
+/* CAJA DE DETALLE DEL PROVEEDOR: muestra NIT, estado, contacto, teléfono, correo y categoría. */
 .detail-card {
-  padding: 13px;
+  padding: 13px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
 }
 .detail-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .detail-card h2 {
-  margin: 8px 0 2px;
-  font-size: 20px;
+  margin: 8px 0 2px; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
+  font-size: 20px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .eyebrow {
-  color: #627387;
-  font: 600 10px "Inter:Semi Bold";
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font: 600 10px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
 .detail-card hr,
 .profile-card hr {
-  margin: 12px 0;
-  border: 0;
-  border-top: 1px solid #d6dfe9;
+  margin: 12px 0; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-top: 1px solid #d6dfe9; /* Dibuja o quita el borde superior; suele separar acciones o secciones. */
 }
 .contact-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 0;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  grid-template-columns: repeat(2, 1fr); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  margin: 0; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
 }
 .contact-list dt {
-  color: #627387;
-  font-size: 10px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 10px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .contact-list dd {
-  margin: 2px 0 0;
-  font-size: 13px;
+  margin: 2px 0 0; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
+  font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .order-history {
-  display: grid;
-  gap: 8px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .history-row {
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
+  padding: 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
 }
 .history-row span,
 .history-row strong {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-weight: 400;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 5px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  font-weight: 400; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 .history-row strong {
-  align-items: flex-end;
+  align-items: flex-end; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
 }
 .history-row small {
-  color: #627387;
-  font-size: 11px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
+/* ACCIONES LATERALES: botones alineados en una fila, por ejemplo en las vistas de detalle. */
 .inline-actions {
-  display: flex;
-  gap: 8px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .inline-actions button {
-  flex: 1;
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
 }
 .success-banner {
-  color: #22734e;
-  background: #e9f5ee;
-  padding: 7px 9px;
-  border-radius: 7px;
-  font-size: 11px;
+  color: #22734e; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: #e9f5ee; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  padding: 7px 9px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border-radius: 7px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
+
+/* TARJETAS DE ÓRDENES DE COMPRA: cada caja con número de orden, proveedor, estado, total y acciones. */
 .order-card {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  padding: 10px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 5px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .order-card h3 {
-  font-size: 13px;
+  font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .order-card > p {
-  font-size: 13px;
+  font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .order-card small {
-  color: #627387;
-  font-size: 11px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .order-card .order-note {
-  color: #85551c;
-  font-size: 10.5px;
+  color: #85551c; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 10.5px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .order-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .order-total button {
-  color: #2469b3;
+  color: #2469b3; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .product-summary {
-  display: grid;
-  gap: 8px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .product-summary > div {
-  min-height: 52px;
-  padding: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: white;
-  border: 1px solid #d6dfe9;
-  border-radius: 10px;
-  font-size: 13px;
+  min-height: 52px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  padding: 9px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border: 1px solid #d6dfe9; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 10px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .product-summary span {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 4px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .product-summary small {
-  color: #627387;
-  font-size: 12px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .total {
-  min-height: 50px;
-  padding: 12px;
-  background: #eaf2fc;
-  color: #123151;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  min-height: 50px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  padding: 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #123151; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
 }
 .total span {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 4px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .total small {
-  color: #627387;
-  font-size: 10px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 10px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .total b {
-  font: 700 21px "Inter:Bold";
+  font: 700 21px "Inter:Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
+
+/* PRODUCTOS DE UNA ORDEN: selector y resumen de productos al crear una orden de compra; no son las tarjetas del módulo Inventario. */
 .products-list {
-  display: grid;
-  gap: 9px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 9px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .product-card {
-  padding: 11px;
-  display: grid;
-  gap: 9px;
+  padding: 11px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 9px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .product-card.selected {
-  border-color: #2469b3;
+  border-color: #2469b3; /* Cambia el color del borde existente sin alterar su grosor ni su forma. */
 }
 .product-check {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 9px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  align-items: flex-start; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
 }
 .product-check input {
-  width: 20px;
-  height: 20px;
-  accent-color: #2469b3;
+  width: 20px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 20px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  accent-color: #2469b3; /* Define el color del control nativo, por ejemplo la marca de selección del checkbox. */
 }
 .product-check span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 13px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 2px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .product-check small {
-  color: #627387;
-  font-size: 10px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 10px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .product-fields {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 12px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  grid-template-columns: 88px 1fr; /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .product-subtotal {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #2469b3;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  color: #2469b3; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .product-subtotal strong {
-  color: #172d43;
-  font-size: 12px;
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
+
+/* CONFIRMACIÓN DE ORDEN: icono, datos del proveedor, fechas y línea de seguimiento antes/después del envío. */
 .confirm-page {
-  max-width: 720px;
+  max-width: 720px; /* Limita el ancho máximo; evita que el contenido se estire demasiado en pantallas grandes. */
 }
 .confirm-intro {
-  text-align: center;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 12px;
+  text-align: center; /* Alinea horizontalmente el texto dentro del elemento. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .send-icon {
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  background: #eaf2fc;
-  border-radius: 16px;
+  width: 64px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 64px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  place-items: center; /* Alinea los elementos de la cuadrícula en ambos ejes dentro de sus celdas. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border-radius: 16px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
 }
 .send-icon img {
-  width: 30px;
-  height: 30px;
+  width: 30px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 30px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .confirm-intro h2 {
-  color: #123151;
-  max-width: 500px;
-  font-size: 21px;
+  color: #123151; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  max-width: 500px; /* Limita el ancho máximo; evita que el contenido se estire demasiado en pantallas grandes. */
+  font-size: 21px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .confirm-intro p {
-  color: #627387;
-  font-size: 12px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .compact-supplier {
-  padding: 14px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
+  padding: 14px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
 }
 .compact-supplier > span:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 3px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .compact-supplier small {
-  color: #627387;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .dates {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: #627387;
-  font-size: 11px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .dates > span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 2px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .dates strong {
-  color: #172d43;
-  font-size: 12px;
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .centered {
-  text-align: center;
+  text-align: center; /* Alinea horizontalmente el texto dentro del elemento. */
 }
 .timeline {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding: 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .timeline h3 {
-  margin-bottom: 3px;
+  margin-bottom: 3px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
 }
 .timeline > div {
-  display: flex;
-  gap: 10px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .timeline i {
-  width: 7px;
-  height: 7px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: #647183;
+  width: 7px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 7px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  margin-top: 5px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
+  border-radius: 50%; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: #647183; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .timeline .blue i {
-  background: #2469b3;
+  background: #2469b3; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .timeline span {
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .timeline small {
-  color: #627387;
-  font-size: 11px;
-  margin-top: 4px;
+  color: #627387; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  margin-top: 4px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
 }
+
+/* PANTALLA DE REPORTE DE COMPRAS: encabezado, periodo, filtros, indicadores, barras y tabla del informe. */
 .report-page {
-  min-height: 100dvh;
-  background: #f8faf9;
-  color: #17221f;
+  min-height: 100dvh; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  background: #f8faf9; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #17221f; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .report-header {
-  min-height: 124px;
-  padding: 28px 24px 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  min-height: 124px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  padding: 28px 24px 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .report-header button {
-  border: 0;
-  background: none;
-  font-size: 30px;
-  color: #17221f;
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: none; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  font-size: 30px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  color: #17221f; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .report-header span {
-  color: #006b58;
-  font: 600 11px "Inter:Semi Bold";
+  color: #006b58; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font: 600 11px "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
 .report-header h1 {
-  font: 600 23px/1.15 "Inter:Semi Bold";
-  margin-top: 4px;
+  font: 600 23px/1.15 "Inter:Semi Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
+  margin-top: 4px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
 }
 .report-content {
-  width: min(100%, 900px);
-  margin: auto;
-  padding: 8px 24px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  width: min(100%, 900px); /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  margin: auto; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
+  padding: 8px 24px 40px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .period {
-  height: 48px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background: #eef3f0;
-  color: #17221f;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
+  height: 48px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  padding: 0 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: #eef3f0; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #17221f; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  text-align: left; /* Alinea horizontalmente el texto dentro del elemento. */
 }
 .period img {
-  width: 16px;
-  height: 18px;
+  width: 16px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 18px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .period span {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 2px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .period small {
-  color: #52635d;
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .report-filter {
-  display: flex;
-  gap: 8px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .report-filter button {
-  height: 44px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  color: #006b58;
-  font-weight: 600;
+  height: 44px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  padding: 0 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: none; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #006b58; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-weight: 600; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
 .report-filter .filter-selected {
-  flex: 1;
-  border: 1px solid #006b58;
-  border-radius: 8px;
-  background: #d9f1e8;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  border: 1px solid #006b58; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: #d9f1e8; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  gap: 8px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .filter-selected img {
-  width: 18px;
-  height: 18px;
+  width: 18px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 18px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .filter-selected b {
-  margin-left: auto;
+  margin-left: auto; /* Añade espacio a la izquierda del elemento. */
 }
 .scope {
-  color: #52635d;
-  font-size: 11px;
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .scope::first-letter {
-  color: #006b58;
+  color: #006b58; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .metric-card {
-  padding: 16px;
-  border: 1px solid #c5d0cb;
-  border-radius: 16px;
-  background: white;
+  padding: 16px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 1px solid #c5d0cb; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 16px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .metric-card > p {
-  color: #52635d;
-  font-size: 12px;
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .metric-card h2 {
-  font-size: 28px;
-  line-height: 1.2;
-  margin: 2px 0;
+  font-size: 28px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  line-height: 1.2; /* Controla la altura de cada línea de texto y la separación vertical entre líneas. */
+  margin: 2px 0; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
 }
 .metric-card > span {
-  display: block;
-  color: #006b58;
-  font-size: 11px;
-  margin-bottom: 12px;
+  display: block; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  color: #006b58; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  margin-bottom: 12px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
 }
 .metric-card > small {
-  display: block;
-  color: #52635d;
-  margin-bottom: 8px;
+  display: block; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  margin-bottom: 8px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
 }
 .bar-row {
-  margin-top: 8px;
+  margin-top: 8px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
 }
 .bar-row > div {
-  display: flex;
-  justify-content: space-between;
-  color: #52635d;
-  font-size: 11px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .bar-row > div strong {
-  color: #17221f;
+  color: #17221f; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .bar-row > i {
-  display: block;
-  height: 8px;
-  margin-top: 5px;
-  background: #eef3f0;
-  border-radius: 4px;
-  overflow: hidden;
+  display: block; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  height: 8px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  margin-top: 5px; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
+  background: #eef3f0; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border-radius: 4px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  overflow: hidden; /* Controla qué ocurre con el contenido que sobresale del elemento: se muestra, recorta o desplaza. */
 }
 .bar-row > i b {
-  display: block;
-  height: 100%;
-  background: #006b58;
-  border-radius: 4px;
-  transition: width 0.3s;
+  display: block; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  height: 100%; /* Define la altura del elemento y el espacio vertical que reserva. */
+  background: #006b58; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border-radius: 4px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  transition: width 0.3s; /* Suaviza la animación entre estados para las propiedades indicadas, en vez de cambiarlas de golpe. */
 }
 .report-list {
-  border: 1px solid #c5d0cb;
-  border-radius: 16px;
-  overflow: hidden;
-  background: white;
+  border: 1px solid #c5d0cb; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 16px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  overflow: hidden; /* Controla qué ocurre con el contenido que sobresale del elemento: se muestra, recorta o desplaza. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 .report-list > div {
-  min-height: 52px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #e3eae6;
-  display: flex;
-  justify-content: space-between;
+  min-height: 52px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  padding: 8px 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border-bottom: 1px solid #e3eae6; /* Dibuja o quita el borde inferior; suele separar filas o secciones. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-between; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
 }
 .report-list span {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 3px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .report-list span:last-child {
-  text-align: right;
+  text-align: right; /* Alinea horizontalmente el texto dentro del elemento. */
 }
 .report-list small {
-  color: #52635d;
-  font-size: 11px;
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .report-list footer {
-  height: 32px;
-  padding: 8px 12px;
-  background: #eef3f0;
-  color: #52635d;
-  font-size: 11px;
+  height: 32px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  padding: 8px 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  background: #eef3f0; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #52635d; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
 .report-note {
-  padding: 12px;
-  color: #006b58;
-  background: #d9f1e8;
-  border-radius: 8px;
-  line-height: 1.3;
-  font-size: 12px;
+  padding: 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  color: #006b58; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  background: #d9f1e8; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  line-height: 1.3; /* Controla la altura de cada línea de texto y la separación vertical entre líneas. */
+  font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
 }
+
+/* INICIO: panel de bienvenida, cajas KPI (indicadores) y botones de acceso rápido. */
 .welcome {
-  padding: 22px;
-  background: linear-gradient(135deg, #431675, #7a1e3a);
-  color: white;
-  border-radius: 16px;
+  padding: 22px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  background: linear-gradient(135deg, #431675, #7a1e3a); /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  border-radius: 16px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
 }
 .welcome span {
-  font-size: 11px;
-  opacity: 0.8;
+  font-size: 11px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  opacity: 0.8; /* Controla la opacidad; un valor menor hace que el elemento se vea más transparente. */
 }
 .welcome h2 {
-  font-size: 27px;
-  margin: 12px 0 4px;
+  font-size: 27px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  margin: 12px 0 4px; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
 }
 .welcome p {
-  opacity: 0.8;
+  opacity: 0.8; /* Controla la opacidad; un valor menor hace que el elemento se vea más transparente. */
 }
 .kpi-grid {
-  display: grid;
-  gap: 10px;
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .kpi-grid button {
-  min-height: 120px;
-  padding: 18px;
-  border: 1px solid #d6dfe9;
-  border-radius: 12px;
-  background: white;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  color: #172d43;
+  min-height: 120px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+  padding: 18px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 1px solid #d6dfe9; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 12px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  text-align: left; /* Alinea horizontalmente el texto dentro del elemento. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  color: #172d43; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .kpi-grid strong {
-  font-size: 26px;
-  margin: 9px 0;
+  font-size: 26px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  margin: 9px 0; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
 }
 .kpi-grid small {
-  color: #2469b3;
+  color: #2469b3; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
 }
 .quick-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-wrap: wrap; /* Permite o impide que elementos flex pasen a una nueva línea cuando falta espacio. */
+  gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .quick-actions button {
-  flex: 1;
-  min-width: 200px;
-  padding: 18px;
-  border: 0;
-  border-radius: 10px;
-  background: #eaf2fc;
-  color: #123151;
-  font-weight: 600;
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  min-width: 200px; /* Establece un ancho mínimo; evita que el elemento se comprima por debajo de ese tamaño. */
+  padding: 18px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  border-radius: 10px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #123151; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-weight: 600; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
 }
+
+/* PERFIL: caja central con datos del usuario y círculo con sus iniciales. */
 .profile-card {
-  max-width: 600px;
-  width: 100%;
-  margin: 15px auto;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: stretch;
+  max-width: 600px; /* Limita el ancho máximo; evita que el contenido se estire demasiado en pantallas grandes. */
+  width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  margin: 15px auto; /* Añade espacio exterior alrededor del elemento; cambia su separación respecto a otros elementos. */
+  padding: 24px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 14px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+  align-items: stretch; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
 }
 .profile-card > h2,
 .profile-card > p {
-  text-align: center;
+  text-align: center; /* Alinea horizontalmente el texto dentro del elemento. */
 }
 .profile-avatar {
-  align-self: center;
-  width: 72px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  background: #eaf2fc;
-  color: #431675;
-  border-radius: 50%;
-  font: 700 20px "Inter:Bold";
+  align-self: center; /* Sobrescribe la alineación transversal solo para este elemento, sin mover a sus hermanos. */
+  width: 72px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 72px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  place-items: center; /* Alinea los elementos de la cuadrícula en ambos ejes dentro de sus celdas. */
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #431675; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  border-radius: 50%; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+  font: 700 20px "Inter:Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
 }
+
+/* MENÚ PRINCIPAL: barra inferior en móvil y panel lateral en escritorio; incluye Inicio, Proveedores, Compras e Inventario. */
 .navigation {
-  position: fixed;
-  z-index: 20;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 76px;
-  border-top: 1px solid #dce3eb;
-  background: white;
-  display: flex;
-  justify-content: space-around;
-  padding: 7px 8px;
+  position: fixed; /* Define el método de posicionamiento; fixed lo ancla a la ventana y sticky lo mantiene visible al desplazarse. */
+  z-index: 20; /* Define qué elemento queda delante cuando hay elementos superpuestos; un valor mayor lo trae al frente. */
+  left: 0; /* Fija la distancia desde el borde izquierdo del contenedor posicionado; cambia la ubicación horizontal. */
+  bottom: 0; /* Fija la distancia desde el borde inferior del contenedor posicionado; cambia la ubicación vertical. */
+  width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 76px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  border-top: 1px solid #dce3eb; /* Dibuja o quita el borde superior; suele separar acciones o secciones. */
+  background: white; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  justify-content: space-around; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+  padding: 7px 8px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
 }
 .nav-brand,
 .nav-report {
-  display: none;
+  display: none; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
 }
 .nav-item {
-  flex: 1;
-  border: 0;
-  background: none;
-  color: #431675;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 3px;
+  flex: 1; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+  border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+  background: none; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+  color: #431675; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+  font-size: 10px; /* Cambia el tamaño del texto y su jerarquía visual. */
+  display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+  flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+  gap: 3px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
 }
 .nav-icon {
-  width: 48px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  border-radius: 20px;
+  width: 48px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 25px; /* Define la altura del elemento y el espacio vertical que reserva. */
+  display: grid; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+  place-items: center; /* Alinea los elementos de la cuadrícula en ambos ejes dentro de sus celdas. */
+  border-radius: 20px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
 }
 .nav-icon img {
-  width: 20px;
-  height: 20px;
+  width: 20px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+  height: 20px; /* Define la altura del elemento y el espacio vertical que reserva. */
 }
 .nav-item.active {
-  font-family: "Inter:Bold";
+  font-family: "Inter:Bold"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
 }
 .nav-item.active .nav-icon {
-  background: #eaf2fc;
+  background: #eaf2fc; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
 }
 
+/* Ajustes para tabletas: más espacio y columnas adicionales en cuadrículas y formularios. */
 @media (min-width: 700px) {
   .brand-header {
-    height: 118px;
-    padding-inline: 32px;
+    height: 118px; /* Define la altura del elemento y el espacio vertical que reserva. */
+    padding-inline: 32px; /* Añade espacio interior a izquierda y derecha; separa el contenido de los bordes laterales. */
   }
   .page-content {
-    padding: 24px 30px;
-    gap: 16px;
+    padding: 24px 30px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+    gap: 16px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
   }
   .toolbar {
-    grid-template-columns: 210px 1fr;
-    align-items: center;
+    grid-template-columns: 210px 1fr; /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
+    align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
   }
   .toolbar .tabs {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* Indica qué columnas de la cuadrícula ocupa el elemento; puede hacerlo abarcar varias. */
   }
   .responsive-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
   .form-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
   .form-grid.two {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
   .products-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
   .products-list .product-card:last-child {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* Indica qué columnas de la cuadrícula ocupa el elemento; puede hacerlo abarcar varias. */
   }
   .kpi-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
 }
 
+/* Ajustes para escritorio: menú lateral y distribución amplia del contenido. */
 @media (min-width: 960px) {
   .navigation {
-    position: sticky;
-    top: 0;
-    width: 238px;
-    height: 100dvh;
-    flex: 0 0 238px;
-    border: 0;
-    background: #28104d;
-    padding: 26px 16px;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 7px;
+    position: sticky; /* Define el método de posicionamiento; fixed lo ancla a la ventana y sticky lo mantiene visible al desplazarse. */
+    top: 0; /* Fija la distancia desde el borde superior del contenedor posicionado; cambia la ubicación vertical. */
+    width: 238px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+    height: 100dvh; /* Define la altura del elemento y el espacio vertical que reserva. */
+    flex: 0 0 238px; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+    border: 0; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+    background: #28104d; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+    padding: 26px 16px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+    flex-direction: column; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+    justify-content: flex-start; /* Distribuye los elementos en el eje principal del contenedor; cambia su separación y alineación. */
+    gap: 7px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
   }
   .nav-brand {
-    height: 48px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 12px;
-    margin-bottom: 24px;
-    color: white;
-    font: 700 15px "Inter:Bold";
+    height: 48px; /* Define la altura del elemento y el espacio vertical que reserva. */
+    display: flex; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+    align-items: center; /* Alinea los elementos en el eje transversal del contenedor; cambia su posición vertical u horizontal según la dirección del flex. */
+    gap: 10px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+    padding: 0 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+    margin-bottom: 24px; /* Añade espacio debajo del elemento para separarlo del contenido siguiente. */
+    color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+    font: 700 15px "Inter:Bold"; /* Define en una sola regla el peso, tamaño, interlineado y familia tipográfica del texto. */
   }
   .nav-brand img {
-    width: 21px;
-    height: 21px;
+    width: 21px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+    height: 21px; /* Define la altura del elemento y el espacio vertical que reserva. */
   }
   .nav-item {
-    width: 100%;
-    min-height: 48px;
-    flex: 0 0 48px;
-    padding: 0 12px;
-    color: #d9cceb;
-    font-size: 13px;
-    flex-direction: row;
-    gap: 12px;
-    border-radius: 8px;
+    width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+    min-height: 48px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+    flex: 0 0 48px; /* Controla cuánto puede crecer o reducirse el elemento y su tamaño inicial dentro de un contenedor flex. */
+    padding: 0 12px; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
+    color: #d9cceb; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+    font-size: 13px; /* Cambia el tamaño del texto y su jerarquía visual. */
+    flex-direction: row; /* Define si los elementos flex se ordenan en fila o columna; cambia la dirección del contenido. */
+    gap: 12px; /* Define el espacio entre elementos del contenedor sin añadir espacio en sus bordes externos. */
+    border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
   }
   .nav-item.active {
-    background: #431675;
-    color: white;
+    background: #431675; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+    color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
   }
   .nav-icon {
-    width: 30px;
-    height: 30px;
+    width: 30px; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
+    height: 30px; /* Define la altura del elemento y el espacio vertical que reserva. */
   }
   .nav-item.active .nav-icon {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.12); /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
   }
   .nav-icon img {
-    filter: brightness(0) invert(1);
+    filter: brightness(0) invert(1); /* Aplica un efecto visual al elemento, por ejemplo invertir los colores de un ícono para hacerlo blanco. */
   }
   .nav-report {
-    display: block;
-    margin-top: auto;
-    min-height: 44px;
-    border: 1px solid #8165a4;
-    border-radius: 8px;
-    background: transparent;
-    color: white;
-    font-size: 12px;
+    display: block; /* Determina cómo participa el elemento en el diseño (flex, grid, bloque o si se oculta). */
+    margin-top: auto; /* Añade espacio encima del elemento para separarlo del contenido anterior. */
+    min-height: 44px; /* Establece una altura mínima; el elemento puede crecer si su contenido requiere más espacio. */
+    border: 1px solid #8165a4; /* Define el contorno completo (grosor, estilo y color), separando visualmente el elemento de su fondo. */
+    border-radius: 8px; /* Redondea las esquinas; un valor mayor hace que tarjetas y controles se vean más suaves. */
+    background: transparent; /* Define el fondo (color o degradado); cambiarlo modifica el color o la imagen detrás del contenido. */
+    color: white; /* Define el color del texto y, cuando se usa currentColor, también el de elementos relacionados. */
+    font-size: 12px; /* Cambia el tamaño del texto y su jerarquía visual. */
   }
   .screen {
-    min-width: 0;
-    padding-bottom: 0;
+    min-width: 0; /* Establece un ancho mínimo; evita que el elemento se comprima por debajo de ese tamaño. */
+    padding-bottom: 0; /* Añade espacio interior debajo del contenido; evita que quede pegado al borde inferior o cubierto. */
   }
   .brand-header {
-    height: 126px;
-    padding: 22px 38px 0;
+    height: 126px; /* Define la altura del elemento y el espacio vertical que reserva. */
+    padding: 22px 38px 0; /* Añade espacio interior entre el contenido y el borde; cambia el tamaño visual y la respiración del bloque. */
   }
   .page-title h1 {
-    font-size: 27px;
+    font-size: 27px; /* Cambia el tamaño del texto y su jerarquía visual. */
   }
   .responsive-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
   .orders-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define el número y el ancho de las columnas; cambiarlo reorganiza el contenido en la cuadrícula. */
   }
   .report-screen {
-    margin-left: 0;
+    margin-left: 0; /* Añade espacio a la izquierda del elemento. */
   }
   .report-header,
   .report-content {
-    max-width: 1050px;
-    margin-inline: auto;
-    width: 100%;
+    max-width: 1050px; /* Limita el ancho máximo; evita que el contenido se estire demasiado en pantallas grandes. */
+    margin-inline: auto; /* Añade espacio a ambos lados horizontales del elemento; aquí también ayuda a centrarlo. */
+    width: 100%; /* Define el ancho del elemento; cambiarlo modifica cuánto espacio horizontal ocupa. */
   }
 }
