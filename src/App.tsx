@@ -1,7 +1,11 @@
 import { FormEvent, useMemo, useState } from "react";
+import SalesModule from "./SalesModule";
 
 type View =
+  | "login"
+  | "register"
   | "home"
+  | "sales"
   | "suppliers"
   | "supplier-new"
   | "supplier-detail"
@@ -13,6 +17,20 @@ type View =
   | "order-detail"
   | "report"
   | "profile";
+
+type UserProfile = {
+  fullName: string;
+  business: string;
+  email: string;
+  phone: string;
+};
+
+const initialUserProfile: UserProfile = {
+  fullName: "Laura Martínez",
+  business: "Tienda Centro",
+  email: "laura@mercasoft.co",
+  phone: "310 555 0198",
+};
 
 type Supplier = {
   id: number;
@@ -151,6 +169,7 @@ function BrandHeader({
 function Navigation({ active, go }: { active: string; go: (view: View) => void }) {
   const entries: { key: string; view: View; label: string; icon: string }[] = [
     { key: "home", view: "home", label: "Inicio", icon: icons.home },
+    { key: "sales", view: "sales", label: "Ventas", icon: icons.orders },
     { key: "suppliers", view: "suppliers", label: "Proveedores", icon: icons.suppliers },
     { key: "orders", view: "orders", label: "Compras", icon: icons.orders },
     { key: "profile", view: "profile", label: "Perfil", icon: icons.profile },
@@ -175,6 +194,12 @@ function Navigation({ active, go }: { active: string; go: (view: View) => void }
       ))}
       <button className="nav-report" onClick={() => go("report")}>
         Ver reporte de compras
+      </button>
+      <button className="nav-item nav-logout" onClick={() => go("login")}>
+        <span className="nav-icon">
+          <img src={icons.profile} alt="" />
+        </span>
+        <span>Cerrar sesión</span>
       </button>
     </nav>
   );
@@ -1034,29 +1059,350 @@ function Home({
   );
 }
 
-function Profile({ go }: { go: (v: View) => void }) {
+function Profile({
+  profile,
+  onSave,
+  go,
+}: {
+  profile: UserProfile;
+  onSave: (profile: UserProfile) => void;
+  go: (v: View) => void;
+}) {
+  const [form, setForm] = useState(profile);
+  const [profileMessage, setProfileMessage] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordMessage, setPasswordMessage] = useState("");
+  const initials = form.fullName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0] ?? "")
+    .join("")
+    .toUpperCase();
+
+  function saveProfile(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const updatedProfile = {
+      ...form,
+      fullName: form.fullName.trim(),
+      business: form.business.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+    };
+    onSave(updatedProfile);
+    setForm(updatedProfile);
+    setProfileMessage("Los datos del perfil se guardaron en esta sesión.");
+  }
+
+  function changePassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (newPassword !== passwordConfirmation) {
+      setPasswordError("La nueva contraseña y la confirmación no coinciden.");
+      setPasswordMessage("");
+      return;
+    }
+    setPasswordError("");
+    setPasswordMessage(
+      "Los campos se validaron. Para aplicar el cambio de forma permanente, conecta el servicio de autenticación.",
+    );
+    setCurrentPassword("");
+    setNewPassword("");
+    setPasswordConfirmation("");
+  }
+
   return (
     <>
       <BrandHeader title="Perfil" color="#431675" />
       <main className="page-content">
         <section className="card profile-card">
-          <div className="profile-avatar">LM</div>
-          <h2>Laura Martínez</h2>
-          <p className="muted">Administradora · Tienda Centro</p>
+          <div className="profile-avatar">{initials || "U"}</div>
+          <h2>{form.fullName}</h2>
+          <p className="muted">{form.business}</p>
           <hr />
-          <Field label="Correo electrónico" value="laura@mercasoft.co" onChange={() => {}} />
-          <Field label="Teléfono" value="310 555 0198" onChange={() => {}} />
-          <button className="button primary" onClick={() => go("home")}>
-            Guardar cambios
-          </button>
+          <form className="profile-section" onSubmit={saveProfile}>
+            <h3>Datos del usuario</h3>
+            <div className="form-grid">
+              <label className="field">
+                <span>Nombre completo</span>
+                <input
+                  autoComplete="name"
+                  value={form.fullName}
+                  onChange={(event) => setForm({ ...form, fullName: event.target.value })}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Nombre del negocio</span>
+                <input
+                  autoComplete="organization"
+                  value={form.business}
+                  onChange={(event) => setForm({ ...form, business: event.target.value })}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Correo electrónico</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(event) => setForm({ ...form, email: event.target.value })}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Teléfono</span>
+                <input
+                  type="tel"
+                  autoComplete="tel"
+                  value={form.phone}
+                  onChange={(event) => setForm({ ...form, phone: event.target.value })}
+                  required
+                />
+              </label>
+            </div>
+            {profileMessage && (
+              <p className="success-banner" role="status">{profileMessage}</p>
+            )}
+            <button className="button primary" type="submit">Guardar datos</button>
+          </form>
         </section>
+        <section className="card profile-card profile-security">
+          <h2>Seguridad</h2>
+          <p className="muted">Cambia la contraseña de acceso a tu cuenta.</p>
+          <form className="profile-section" onSubmit={changePassword}>
+            <label className="field">
+              <span>Contraseña actual</span>
+              <input
+                type="password"
+                autoComplete="current-password"
+                minLength={8}
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Nueva contraseña</span>
+              <input
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Confirmar nueva contraseña</span>
+              <input
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                value={passwordConfirmation}
+                onChange={(event) => setPasswordConfirmation(event.target.value)}
+                required
+              />
+            </label>
+            {passwordError && <p className="auth-error" role="alert">{passwordError}</p>}
+            {passwordMessage && <p className="notice" role="status">{passwordMessage}</p>}
+            <button className="button primary" type="submit">Cambiar contraseña</button>
+          </form>
+        </section>
+        <button className="button profile-logout" onClick={() => go("login")}>
+          Cerrar sesión
+        </button>
       </main>
     </>
   );
 }
 
+function AuthScreen({
+  mode,
+  onModeChange,
+  onComplete,
+}: {
+  mode: "login" | "register";
+  onModeChange: (view: "login" | "register") => void;
+  onComplete: (profile?: UserProfile) => void;
+}) {
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [error, setError] = useState("");
+  const isRegister = mode === "register";
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isRegister && password !== confirmation) {
+      setError("Las contraseñas no coinciden.");
+      return;
+    }
+    setError("");
+    if (isRegister) {
+      const data = new FormData(event.currentTarget);
+      onComplete({
+        fullName: String(data.get("name") ?? "").trim(),
+        business: String(data.get("business") ?? "").trim(),
+        email: String(data.get("email") ?? "").trim(),
+        phone: String(data.get("phone") ?? "").trim(),
+      });
+      return;
+    }
+    onComplete();
+  }
+
+  function changeMode() {
+    setPassword("");
+    setConfirmation("");
+    setError("");
+    onModeChange(isRegister ? "login" : "register");
+  }
+
+  return (
+    <main className="auth-screen">
+      <section className="auth-visual">
+        <div className="auth-brand">
+          <img src={icons.logo} alt="" />
+          MERCASOFT
+        </div>
+        <div className="auth-pitch">
+          <span className="auth-eyebrow">GESTIÓN PARA TU NEGOCIO</span>
+          <h1>Tu negocio, en orden. Tus decisiones, más claras.</h1>
+          <p>
+            Organiza tus proveedores y lleva el control de tus compras desde un solo lugar.
+          </p>
+          <div className="auth-benefits">
+            <span><i>✓</i> Proveedores siempre organizados</span>
+            <span><i>✓</i> Órdenes de compra bajo control</span>
+            <span><i>✓</i> Información clara para decidir</span>
+          </div>
+        </div>
+        <p className="auth-caption">Una forma más simple de administrar tu negocio.</p>
+      </section>
+
+      <section className="auth-panel">
+        <div className="auth-form-wrap">
+          <div className="auth-mobile-brand">
+            <img src={icons.logo} alt="" />
+            MERCASOFT
+          </div>
+          <div className="auth-heading">
+            <span>{isRegister ? "COMIENZA HOY" : "QUÉ BUENO TENERTE DE VUELTA"}</span>
+            <h2>{isRegister ? "Crea tu cuenta" : "Inicia sesión"}</h2>
+            <p>
+              {isRegister
+                ? "Registra tu negocio y empieza a organizar tus compras."
+                : "Ingresa tus datos para continuar con tu negocio."}
+            </p>
+          </div>
+
+          <form className="auth-form" onSubmit={submit}>
+            {isRegister && (
+              <>
+                <label className="auth-field">
+                  <span>Nombre completo</span>
+                  <input autoComplete="name" name="name" placeholder="Ej. Laura Martínez" required />
+                </label>
+                <label className="auth-field">
+                  <span>Nombre del negocio</span>
+                  <input
+                    autoComplete="organization"
+                    name="business"
+                    placeholder="Ej. Tienda Centro"
+                    required
+                  />
+                </label>
+                <label className="auth-field">
+                  <span>Teléfono</span>
+                  <input
+                    autoComplete="tel"
+                    name="phone"
+                    type="tel"
+                    placeholder="Ej. 310 456 7890"
+                    required
+                  />
+                </label>
+              </>
+            )}
+            <label className="auth-field">
+              <span>Correo electrónico</span>
+              <input
+                autoComplete="email"
+                name="email"
+                type="email"
+                placeholder="nombre@correo.com"
+                required
+              />
+            </label>
+            <label className="auth-field">
+              <span>Contraseña</span>
+              <input
+                autoComplete={isRegister ? "new-password" : "current-password"}
+                name="password"
+                type="password"
+                minLength={8}
+                placeholder="Mínimo 8 caracteres"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
+            </label>
+            {isRegister && (
+              <label className="auth-field">
+                <span>Confirma tu contraseña</span>
+                <input
+                  autoComplete="new-password"
+                  name="password-confirmation"
+                  type="password"
+                  minLength={8}
+                  placeholder="Repite tu contraseña"
+                  value={confirmation}
+                  onChange={(event) => setConfirmation(event.target.value)}
+                  required
+                />
+              </label>
+            )}
+            {error && <p className="auth-error" role="alert">{error}</p>}
+            {!isRegister && (
+              <button
+                className="auth-forgot"
+                type="button"
+                onClick={() => setError("Contacta al administrador para recuperar tu contraseña.")}
+              >
+                ¿Olvidaste tu contraseña?
+              </button>
+            )}
+            {isRegister && (
+              <label className="auth-terms">
+                <input type="checkbox" required />
+                <span>Acepto los términos de servicio y la política de privacidad.</span>
+              </label>
+            )}
+            <button className="auth-submit" type="submit">
+              {isRegister ? "Crear cuenta" : "Iniciar sesión"}
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            {isRegister ? "¿Ya tienes una cuenta?" : "¿Aún no tienes cuenta?"}{" "}
+            <button type="button" onClick={changeMode}>
+              {isRegister ? "Inicia sesión" : "Regístrate gratis"}
+            </button>
+          </p>
+          <p className="auth-legal">© 2026 Mercasoft · Gestión sencilla para tu negocio</p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useState<View>("login");
+  const [profile, setProfile] = useState(initialUserProfile);
   const [suppliers, setSuppliers] = useState(initialSuppliers);
   const [orders, setOrders] = useState(initialOrders);
   const [selectedSupplier, setSelectedSupplier] = useState(initialSuppliers[0]);
@@ -1117,12 +1463,29 @@ export default function App() {
       );
     if (view === "order-detail") return <OrderDetail order={selectedOrder} go={setView} />;
     if (view === "report") return <ReportPage go={setView} />;
-    return <Profile go={setView} />;
-  }, [view, suppliers, orders, selectedSupplier, selectedOrder]);
+    return <Profile profile={profile} onSave={setProfile} go={setView} />;
+  }, [view, suppliers, orders, selectedSupplier, selectedOrder, profile]);
+  if (view === "login" || view === "register") {
+    return (
+      <AuthScreen
+        mode={view}
+        onModeChange={setView}
+        onComplete={(registeredProfile) => {
+          if (registeredProfile) setProfile(registeredProfile);
+          setView("home");
+        }}
+      />
+    );
+  }
   return (
     <div className="app-shell">
       {view !== "report" && <Navigation active={active} go={setView} />}
-      <div className={view === "report" ? "screen report-screen" : "screen"}>{screen}</div>
+      <div className={view === "report" ? "screen report-screen" : "screen"}>
+        <div className={view === "sales" ? "sales-host" : "sales-host sales-host-hidden"}>
+          <SalesModule />
+        </div>
+        {view !== "sales" && screen}
+      </div>
     </div>
   );
 }
