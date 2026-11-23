@@ -1,7 +1,7 @@
 // Hooks de React: estado, cálculos derivados, temporizador y limpieza al desmontar.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import type { InventoryProduct } from "./inventoryTypes";
+import type { InventoryMovement, InventoryProduct } from "./inventoryTypes";
 import {
   ADJUSTMENT_REASONS,
   INVENTORY_CATEGORIES,
@@ -9,6 +9,14 @@ import {
 } from "./inventoryTypes";
 import { useInventory } from "./useInventory";
 import "./inventory.css";
+import {
+  IconEye,
+  IconPencil,
+  IconBox,
+  IconTrash,
+  IconMilk,
+  IconCopyPlus,
+} from '@tabler/icons-react';
 
 // Propiedades que Mercasoft entrega al módulo para conectarlo con el menú general.
 type InventoryModuleProps = {
@@ -25,7 +33,7 @@ function Icon({
   name,
   size = 20,
 }: {
-  name: "box" | "search" | "plus" | "alert" | "edit" | "close" | "store" | "bell" | "home" | "user" | "check" | "history";
+  name: "box" | "search" | "plus" | "alert" | "edit" | "close" | "store" | "bell" | "home" | "user" | "check" | "history" | "eye" | "back";
   size?: number;
 }) {
   const paths: Record<typeof name, ReactNode> = {
@@ -41,6 +49,8 @@ function Icon({
     user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
     check: <path d="m5 12 4 4L19 6" />,
     history: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
+    eye: <><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" /><circle cx="12" cy="12" r="3" /></>,
+    back: <path d="M19 12H5M12 19l-7-7 7-7" />,
   };
 
   return (
@@ -116,10 +126,12 @@ function getDueDateInfo(value?: string): DueDateInfo {
 function ProductCard({
   product,
   onAdjust,
+  onDetail,
   mobile,
 }: {
   product: InventoryProduct;
   onAdjust: (product: InventoryProduct) => void;
+  onDetail: (product: InventoryProduct) => void;
   mobile: boolean;
 }) {
   const low = product.stock < product.minimum;
@@ -151,11 +163,128 @@ function ProductCard({
           <span>Vencimiento</span>
           <strong className={`inv-due-${dueInfo.tone}`}>{dueInfo.label}</strong>
         </div>
-        <button type="button" className="inv-adjust-button" onClick={() => onAdjust(product)}>
-          <Icon name="edit" size={15} /> Ajustar
-        </button>
+        {/* Acciones directas de la tarjeta: abrir detalle o ajustar existencias. */}
+        <nav className="inv-product-actions" aria-label={`Acciones de ${product.name}`}>
+          <button
+            type="button"
+            className="inv-view-button"
+            onClick={() => onDetail(product)}
+            title={`Ver detalle de ${product.name}`}
+            aria-label={`Ver detalle de ${product.name}`}
+          >
+            <Icon name="eye" size={15} /> <span>Ver detalle</span>
+          </button>
+          <button type="button" className="inv-adjust-button" onClick={() => onAdjust(product)}>
+            <IconPencil size={15} /> <span>Ajustar</span>
+          </button>
+        </nav>
       </div>
     </article>
+  );
+}
+/**
+ * Ficha independiente de un producto.
+ * Se abre con el botón del ojo y funciona en el diseño nativo y en el móvil.
+ */
+function ProductDetailView({
+  product,
+  mobile,
+  movements,
+  onBack,
+  onAdjust,
+}: {
+  product: InventoryProduct;
+  mobile: boolean;
+  movements: InventoryMovement[];
+  onBack: () => void;
+  onAdjust: (product: InventoryProduct) => void;
+}) {
+  // Comprueba si las existencias están por debajo de la cantidad mínima.
+  const low = product.stock < product.minimum;
+  // Reutiliza la regla de vencimiento que ya utiliza la tarjeta del producto.
+  const dueInfo = getDueDateInfo(product.due);
+  // Filtra el historial y conserva únicamente los movimientos de este producto.
+  const productMovements = movements.filter((movement) => movement.code === product.code);
+
+  return (
+    <main className={`inv-product-detail-page${mobile ? " inv-product-detail-mobile" : ""}`}>
+      <div className="inv-detail-heading">
+        <div>
+          <p className="inv-native-eyebrow">FICHA DEL PRODUCTO</p>
+          <h1>Detalle del producto</h1>
+          <p>Información general, existencias y trazabilidad.</p>
+        </div>
+        <button type="button" className="inv-detail-back" onClick={onBack}>
+          <Icon name="back" size={17} /> Volver al inventario
+        </button>
+      </div>
+
+      <article className="inv-detail-card">
+        <div className="inv-detail-identity">
+          {product.image ? (
+            <img className="inv-detail-photo" src={product.image} alt={product.name} />
+          ) : (
+            <div className="inv-detail-placeholder"><Icon name="box" size={32} /></div>
+          )}
+          <div className="inv-detail-name">
+            <span className="inv-category-tag">{product.category}</span>
+            <h2>{product.name}</h2>
+            <p>Código de producto: <strong>{product.code}</strong></p>
+          </div>
+        </div>
+
+        <div className="inv-detail-status-row">
+          <span>Estado de existencias</span>
+          <strong className={low ? "inv-detail-status-low" : "inv-detail-status-ok"}>
+            {low ? "Stock bajo" : "Stock disponible"}
+          </strong>
+        </div>
+
+        <section className="inv-detail-data-grid" aria-label="Datos del producto">
+          <div><span>Existencias actuales</span><strong>{product.stock} unidades</strong></div>
+          <div><span>Stock mínimo</span><strong>{product.minimum} unidades</strong></div>
+          <div><span>Precio de venta</span><strong>{currencyText(product.price)}</strong></div>
+          <div>
+            <span>Vencimiento</span>
+            <strong className={`inv-due-${dueInfo.tone}`}>{dueInfo.label}</strong>
+          </div>
+        </section>
+
+        <p className="inv-detail-stock-note">
+          {low
+            ? `La existencia actual está por debajo del mínimo de ${product.minimum} unidades. Revisa la reposición.`
+            : "Las existencias actuales están en el nivel mínimo permitido o por encima de él."}
+        </p>
+
+        <div className="inv-detail-actions">
+          <button type="button" className="inv-secondary-button" onClick={onBack}>Volver al listado</button>
+          <button type="button" className="inv-primary-button" onClick={() => onAdjust(product)}>
+            <Icon name="edit" size={16} /> Ajustar existencias
+          </button>
+        </div>
+      </article>
+
+      <section className="inv-detail-history">
+        <div className="inv-detail-history-heading">
+          <h3>Historial de movimientos</h3>
+          <span>{productMovements.length} registros</span>
+        </div>
+        {productMovements.length === 0 ? (
+          <p className="inv-detail-no-history">Este producto todavía no tiene movimientos registrados.</p>
+        ) : (
+          productMovements.slice(0, 5).map((movement) => (
+            <article key={movement.id}>
+              <div>
+                <strong>{movement.reason}</strong>
+                <span>{new Date(movement.createdAt).toLocaleString("es-CO")}</span>
+                {movement.notes && <p>{movement.notes}</p>}
+              </div>
+              <b>{movement.previousStock} → {movement.newStock}</b>
+            </article>
+          ))
+        )}
+      </section>
+    </main>
   );
 }
 
@@ -314,7 +443,9 @@ function AdjustmentModal({
 // Componente raíz del módulo. Aquí se coordinan datos, pestañas, filtros y modales.
 export default function InventoryModule({ mode, onExit, onProfile }: InventoryModuleProps) {
   const { products, movements, addProduct, adjustProduct } = useInventory();
-  const [page, setPage] = useState<"inventory" | "alerts" | "history">("inventory");
+  const [page, setPage] = useState<"inventory" | "alerts" | "history" | "detail">("inventory");
+  // Guardamos el código para que el detalle siempre lea la versión más reciente del producto.
+  const [selectedProductCode, setSelectedProductCode] = useState<string | null>(null);
   const [filter, setFilter] = useState("Todos");
   const [query, setQuery] = useState("");
   const [alertTab, setAlertTab] = useState<"stock" | "due">("stock");
@@ -322,6 +453,7 @@ export default function InventoryModule({ mode, onExit, onProfile }: InventoryMo
   const [creating, setCreating] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef<number | null>(null);
+
 
   // Evita que temporizadores anteriores borren una notificación más reciente.
   useEffect(() => {
@@ -333,7 +465,21 @@ export default function InventoryModule({ mode, onExit, onProfile }: InventoryMo
   // Listas calculadas desde el inventario: no se guardan como estados separados.
   const lowStock = useMemo(() => products.filter((product) => product.stock < product.minimum), [products]);
   const dueProducts = useMemo(() => products.filter((product) => Boolean(product.due)), [products]);
-  const visibleProducts = useMemo(() => {
+  // Busca el producto seleccionado dentro del inventario actualizado.
+const selectedProduct = useMemo(
+  () =>
+    products.find(
+      (product) => product.code === selectedProductCode
+    ) ?? null,
+  [products, selectedProductCode]
+);
+
+// Abre la ficha del producto seleccionado.
+function openProductDetail(product: InventoryProduct) {
+  setSelectedProductCode(product.code);
+  setPage("detail");
+}
+const visibleProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return products.filter((product) => {
       const matchesQuery = `${product.name} ${product.code} ${product.category}`.toLowerCase().includes(normalized);
@@ -401,7 +547,26 @@ export default function InventoryModule({ mode, onExit, onProfile }: InventoryMo
             <label className="inv-mobile-search"><Icon name="search" size={18} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por producto o código" />{query && <button type="button" aria-label="Limpiar búsqueda" onClick={() => setQuery("")}><Icon name="close" size={15} /></button>}</label>
             <div className="inv-mobile-filters" aria-label="Filtrar productos">{INVENTORY_FILTERS.map((item) => <button type="button" key={item} className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item === "Stock bajo" && <Icon name="alert" size={13} />}{item}</button>)}</div>
             <div className="inv-mobile-result-summary"><p><strong>{visibleProducts.length}</strong> productos</p><span>Actualizado ahora</span></div>
-            <section className="inv-mobile-product-list">{visibleProducts.map((product) => <ProductCard key={product.code} product={product} onAdjust={setAdjusting} mobile />)}{visibleProducts.length === 0 && <div className="inv-mobile-empty"><Icon name="search" size={28} /><h3>No encontramos productos</h3><p>Prueba con otro término o filtro.</p></div>}</section>
+            <section className="inv-mobile-product-list">{visibleProducts.map((product) => <ProductCard key={product.code} product={product} onAdjust={setAdjusting} onDetail={openProductDetail} mobile />)}{visibleProducts.length === 0 && <div className="inv-mobile-empty"><Icon name="search" size={28} /><h3>No encontramos productos</h3><p>Prueba con otro término o filtro.</p></div>}</section>
+          </main>
+        )}
+
+        {page === "detail" && selectedProduct && (
+          <ProductDetailView
+            product={selectedProduct}
+            mobile
+            movements={movements}
+            onBack={() => setPage("inventory")}
+            onAdjust={setAdjusting}
+          />
+        )}
+        
+        {page === "detail" && !selectedProduct && (
+          <main className="inv-mobile-content">
+            <p>No se encontró el producto seleccionado.</p>
+            <button type="button" className="inv-secondary-button" onClick={() => setPage("inventory")}>
+              Volver al inventario
+            </button>
           </main>
         )}
 
@@ -434,15 +599,70 @@ export default function InventoryModule({ mode, onExit, onProfile }: InventoryMo
     </div>
   ) : (
     <div className="inv-native">
-      <div className="inv-native-header">
-        <div><p className="inv-native-eyebrow">Mercasoft · Gestión de tienda</p><h1>Inventario</h1><p>Consulta existencias, controla productos y revisa alertas.</p></div>
-        <div className="inv-native-header-actions"><button type="button" className="inv-native-outline" onClick={() => setPage("history")}><Icon name="history" size={17} /> Movimientos ({movements.length})</button><button type="button" className="inv-native-primary" onClick={() => setCreating(true)}><Icon name="plus" size={18} /> Nuevo producto</button></div>
-      </div>
+      
+      {/* ENCABEZADO PRINCIPAL DEL INVENTARIO */}
+      <header className="inv-native-header">
+
+        {/* PARTE SUPERIOR: NOMBRE, TÍTULO Y DESCRIPCIÓN */}
+        <div className="inv-native-heading-copy">
+
+          {/* NOMBRE DE LA APLICACIÓN */}
+          <p className="inv-native-eyebrow">
+            MERCASOFT · GESTIÓN DE TIENDA
+          </p>
+
+          {/* TÍTULO PRINCIPAL */}
+          <h1>Inventario</h1>
+
+          {/* DESCRIPCIÓN DEL INVENTARIO */}
+          <p>
+            Consulta existencias, controla productos y revisa alertas.
+          </p>
+
+        </div>
+
+        {/* BOTONES QUE APARECEN DEBAJO DEL TÍTULO */}
+        <div className="inv-native-header-actions">
+
+          {/* BOTÓN PARA CONSULTAR MOVIMIENTOS */}
+          <button
+            type="button"
+            className="inv-native-outline"
+            onClick={() => setPage("history")}
+          >
+            <Icon name="history" size={17} />
+            Movimientos ({movements.length})
+          </button>
+
+          {/* BOTÓN PARA REGISTRAR UN PRODUCTO */}
+          <button
+            type="button"
+            className="inv-native-primary"
+            onClick={() => setCreating(true)}
+          >
+            <IconCopyPlus size={18} />
+            Nuevo producto
+          </button>
+        </div>
+      </header>
       <div className="inv-native-tabs"><button type="button" className={page === "inventory" ? "active" : ""} onClick={() => setPage("inventory")}>Inventario <span>{products.length}</span></button><button type="button" className={page === "alerts" ? "active" : ""} onClick={() => setPage("alerts")}>Alertas <span>{alertCount}</span></button><button type="button" className={page === "history" ? "active" : ""} onClick={() => setPage("history")}>Movimientos <span>{movements.length}</span></button></div>
+      {page === "detail" && selectedProduct && (
+        <ProductDetailView
+          product={selectedProduct}
+          mobile={false}
+          movements={movements}
+          onBack={() => setPage("inventory")}
+          onAdjust={setAdjusting}
+        />
+      )}
+      {page === "detail" && !selectedProduct && (
+        <div className="inv-native-empty">No se encontró el producto seleccionado. <button type="button" onClick={() => setPage("inventory")}>Volver al inventario</button></div>
+      )}  
+      
       {page === "inventory" && <>
         <div className="inv-native-toolbar"><label className="inv-native-search"><Icon name="search" size={18} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre, código o categoría" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Limpiar búsqueda"><Icon name="close" size={15} /></button>}</label><div className="inv-native-filters">{INVENTORY_FILTERS.map((item) => <button type="button" key={item} className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item}</button>)}</div></div>
         <div className="inv-native-summary"><span><strong>{visibleProducts.length}</strong> productos encontrados</span><span>{lowStock.length} con stock bajo</span></div>
-        <section className="inv-native-grid">{visibleProducts.map((product) => <ProductCard key={product.code} product={product} onAdjust={setAdjusting} mobile={false} />)}{visibleProducts.length === 0 && <div className="inv-native-empty">No hay productos que coincidan con la búsqueda.</div>}</section>
+        <section className="inv-native-grid">{visibleProducts.map((product) => <ProductCard key={product.code} product={product} onAdjust={setAdjusting} onDetail={openProductDetail} mobile={false} />)}{visibleProducts.length === 0 && <div className="inv-native-empty">No hay productos que coincidan con la búsqueda.</div>}</section>
       </>}
       {page === "alerts" && <div className="inv-native-alert-page"><div className="inv-native-subtabs"><button type="button" className={alertTab === "stock" ? "active" : ""} onClick={() => setAlertTab("stock")}>Stock bajo ({lowStock.length})</button><button type="button" className={alertTab === "due" ? "active" : ""} onClick={() => setAlertTab("due")}>Vencimientos ({dueProducts.length})</button></div>{(alertTab === "stock" ? lowStock : dueProducts).map((product) => <article className="inv-native-alert-row" key={product.code}><div><strong>{product.name}</strong><span>{product.category} · Código {product.code}</span></div><p>{alertTab === "stock" ? `${product.stock} unidades · mínimo ${product.minimum}` : getDueDateInfo(product.due).label}</p><button type="button" className="inv-native-outline" onClick={() => setAdjusting(product)}>Revisar</button></article>)}{(alertTab === "stock" ? lowStock : dueProducts).length === 0 && <div className="inv-native-empty">No hay alertas para mostrar.</div>}</div>}
       {page === "history" && <section className="inv-native-history">{movements.length === 0 ? <div className="inv-native-empty">Todavía no se han registrado ajustes.</div> : movements.map((movement) => <article key={movement.id}><div><strong>{movement.productName}</strong><span>{movement.code} · {movement.reason}</span>{movement.notes && <p>{movement.notes}</p>}</div><b>{movement.previousStock} → {movement.newStock}</b><small>{new Date(movement.createdAt).toLocaleString("es-CO")}</small></article>)}</section>}

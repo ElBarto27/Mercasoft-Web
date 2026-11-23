@@ -1,60 +1,42 @@
-/* Carga Tailwind CSS para disponer de sus estilos base y utilidades en la aplicación. */
-@import "tailwindcss";
-
-/* Fuentes Inter utilizadas para conservar la misma tipografía en toda la aplicación. */
-@font-face {
-  font-family: "Inter:Regular"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
-  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
-  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
-  font-weight: 400; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
-}
-@font-face {
-  font-family: "Inter:Medium"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
-  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
-  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
-  font-weight: 500; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
-}
-@font-face {
-  font-family: "Inter:Semi Bold"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
-  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
-  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
-  font-weight: 600; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
-}
-@font-face {
-  font-family: "Inter:Bold"; /* Elige la tipografía; cambiarla modifica la apariencia de las letras. */
-  src: url("https://static.figma.com/font/Inter_1") format("woff2"); /* Indica desde dónde carga el navegador el archivo de fuente para este estilo tipográfico. */
-  font-style: normal; /* Define si la tipografía se muestra normal o inclinada (cursiva). */
-  font-weight: 700; /* Cambia el grosor de las letras para diferenciar títulos, énfasis y texto normal. */
-}
-
-
-/* ============================================================
-   SECCIÓN 01 — PALETA DE COLORES Y REGLAS GENERALES
-   Modifica: variables de color, tipografía heredada, cursor de
-   botones, aspecto de controles deshabilitados y textos pequeños.
-   Es la primera zona que debes revisar para cambiar el tema visual.
-   Todos los selectores usan el prefijo inv- para aislar el módulo.
-   ============================================================ */
-
-/* PALETA BASE COMPARTIDA: cambia aquí los tonos base usados por componentes que consultan var(--inv-...). Algunas reglas mantienen HEX propio; consulta la guía visual para encontrarlas. */
 .inv-native,
 .inv-mobile {
-  --inv-green-950: #12391e;
-  --inv-green-800: #1f672f;
-  --inv-green-700: #27833b;
-  --inv-green-100: #e4f3e7;
-  --inv-green-50: #f2f8f3;
-  --inv-ink: #17231a;
-  --inv-muted: #667269;
-  --inv-line: #e2e7e3;
+  --inv-primary-700: #2e7d32;
+  --inv-primary-600: #43a047;
+  --inv-primary-100: #e8f5e9;
+  --inv-primary-50: #f1f8f2;
+  --inv-cta: #fb8c00;
+  --inv-cta-hover: #ef8200;
+  --inv-accent: #ffd54f;
+  --inv-success: #2e7d32;
+  --inv-warning: #f57c00;
+  --inv-error: #d32f2f;
+  --inv-info: #1976d2;
+  --inv-gray-25: #fafbfa;
+  --inv-gray-50: #f5f7f6;
+  --inv-gray-100: #edf1ee;
+  --inv-gray-200: #dde4df;
+  --inv-gray-300: #cad4cd;
+  --inv-gray-500: #7b897f;
+  --inv-gray-700: #46564c;
+  --inv-gray-900: #1f2d24;
+  --inv-background: #f7faf8;
   --inv-surface: #ffffff;
-  --inv-canvas: #f7f9f7;
-  --inv-warning: #d78b11;
-  --inv-warning-soft: #fff4dd;
-  color: var(--inv-ink);
+  --inv-surface-elevated: #ffffff;
+  --inv-backdrop: rgb(31 45 36 / 55%);
+  --inv-border: var(--inv-gray-200);
+  --inv-shadow-sm: 0 2px 8px rgb(31 45 61 / 6%);
+  --inv-shadow-md: 0 8px 24px rgb(31 45 61 / 10%);
+  --inv-shadow-lg: 0 20px 48px rgb(31 45 61 / 16%);
+  --inv-radius-sm: 6px;
+  --inv-radius-md: 10px;
+  --inv-radius-lg: 16px;
+  --inv-pill: 999px;
+  color: var(--inv-gray-900);
+  font-family: Inter, Poppins, Manrope, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-/* CONTROLES BASE: heredan la tipografía de Mercasoft para botones, inputs, listas y áreas de texto. */
 .inv-native button,
 .inv-mobile button,
 .inv-native input,
@@ -68,1613 +50,749 @@
 
 .inv-native button,
 .inv-mobile button {
+  min-height: 44px;
   cursor: pointer;
 }
 
-/* BOTONES DESHABILITADOS: cursor de bloqueo y opacidad al 50%; no cambia los botones activos. */
 .inv-native button:disabled,
 .inv-mobile button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-/* ETIQUETA SUPERIOR: texto pequeño verde situado encima de títulos como Inventario, Alertas y Movimientos. */
-.inv-eyebrow,
-.inv-native-eyebrow {
+.inv-native button:focus-visible,
+.inv-mobile button:focus-visible,
+.inv-native input:focus-visible,
+.inv-mobile input:focus-visible,
+.inv-native select:focus-visible,
+.inv-mobile select:focus-visible,
+.inv-native textarea:focus-visible,
+.inv-mobile textarea:focus-visible {
+  outline: 3px solid var(--inv-info);
+  outline-offset: 2px;
+}
+
+.inv-native-eyebrow,
+.inv-eyebrow {
   margin: 0;
-  color: var(--inv-green-700);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  line-height: 1.35;
+  color: var(--inv-primary-700);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* ============================================================
-   SECCIÓN 02 — DISEÑO INTEGRADO A MERCASOFT
-   Modifica: márgenes, encabezado, botones, pestañas, buscador,
-   filtros y tarjetas cuando Inventario se abre desde el menú
-   principal de Mercasoft. Si quieres cambiar ese aspecto,
-   empieza por los selectores .inv-native-*.
-   ============================================================ */
-/* CONTENEDOR NATIVO: ancho máximo y márgenes del módulo dentro de la página de Mercasoft. */
 .inv-native {
   max-width: 1440px;
+  min-height: 100%;
   margin: 0 auto;
-  padding: 28px clamp(18px, 3vw, 42px) 36px;
+  padding: 32px clamp(16px, 3vw, 48px);
+  background: var(--inv-background);
 }
 
-/* CAJA FRONT — ENCABEZADO NATIVO: alinea título, descripción y botones de la parte superior. */
 .inv-native-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 24px;
 }
 
-/* TÍTULO PRINCIPAL: cambia el color azul oscuro, tamaño y separación de “Inventario”. */
 .inv-native-header h1 {
-  margin: 5px 0 7px;
-  color: #172d43;
-  font-size: clamp(26px, 3vw, 34px);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  margin: 4px 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-/* DESCRIPCIÓN DEL ENCABEZADO: texto gris debajo del título. */
 .inv-native-header p:last-child {
   margin: 0;
-  color: #6d7c8d;
-  font-size: 13px;
+  color: var(--inv-gray-500);
+  font-size: 16px;
 }
 
-/* CAJA DE ACCIONES SUPERIORES: separación y ajuste de los botones Movimientos y Nuevo producto. */
-.inv-native-header-actions {
+.inv-native-header-actions,
+.inv-native-tabs,
+.inv-native-toolbar,
+.inv-native-filters,
+.inv-native-grid,
+.inv-native-subtabs,
+.inv-native-alert-page,
+.inv-native-history,
+.inv-detail-actions,
+.inv-modal-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  gap: 12px;
 }
 
-/* BOTONES SUPERIORES: tamaño, alineación, bordes y tipografía compartidos por botón principal/secundario. */
+.inv-native-header-actions { flex-wrap: wrap; }
+
 .inv-native-primary,
-.inv-native-outline {
+.inv-native-outline,
+.inv-adjust-button,
+.inv-view-button,
+.inv-detail-back,
+.inv-primary-button,
+.inv-secondary-button {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: var(--inv-radius-md);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.inv-native-primary,
+.inv-primary-button {
+  border-color: var(--inv-cta);
+  color: var(--inv-surface);
+  background: var(--inv-cta);
+  box-shadow: var(--inv-shadow-sm);
+}
+
+.inv-native-primary:hover,
+.inv-primary-button:hover { background: var(--inv-cta-hover); }
+
+.inv-native-outline,
+.inv-secondary-button,
+.inv-view-button {
+  border-color: var(--inv-gray-300);
+  color: var(--inv-primary-700);
+  background: var(--inv-surface);
+}
+
+.inv-native-tabs {
+  margin-bottom: 20px;
+  padding: 4px;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-md);
+  background: var(--inv-gray-100);
+}
+
+.inv-native-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--inv-radius-sm);
+  color: var(--inv-gray-700);
+  background: transparent;
+  font-weight: 600;
+}
+
+.inv-native-tabs button.active {
+  color: var(--inv-primary-700);
+  background: var(--inv-surface);
+  box-shadow: var(--inv-shadow-sm);
+}
+
+.inv-native-tabs button span {
+  min-width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--inv-pill);
+  background: var(--inv-gray-100);
+  font-size: 12px;
+}
+
+.inv-native-toolbar {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.inv-native-search,
+.inv-mobile-search {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-md);
+  background: var(--inv-surface);
+  box-shadow: var(--inv-shadow-sm);
+}
+
+.inv-native-search { width: min(420px, 100%); padding: 0 12px; }
+.inv-native-search input,
+.inv-mobile-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: var(--inv-gray-900);
+  background: transparent;
+}
+
+.inv-native-search button,
+.inv-mobile-search button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--inv-pill);
+  background: transparent;
+}
+
+.inv-native-filters,
+.inv-native-subtabs { flex-wrap: wrap; }
+
+.inv-native-filters button,
+.inv-native-subtabs button {
+  min-height: 44px;
   padding: 0 14px;
-  border-radius: 11px;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-pill);
+  color: var(--inv-gray-700);
+  background: var(--inv-surface);
+  font-weight: 600;
+}
+
+.inv-native-filters button.active,
+.inv-native-subtabs button.active {
+  border-color: var(--inv-primary-700);
+  color: var(--inv-surface);
+  background: var(--inv-primary-700);
+}
+
+.inv-native-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--inv-gray-500);
+}
+
+.inv-native-summary strong { color: var(--inv-gray-900); }
+
+.inv-native-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex-wrap: unset;
+}
+
+.inv-n-product-card,
+.inv-m-product-card,
+.inv-native-alert-row,
+.inv-native-history article,
+.inv-detail-card,
+.inv-detail-history,
+.inv-mobile-alert-card {
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-lg);
+  background: var(--inv-surface-elevated);
+  box-shadow: var(--inv-shadow-sm);
+}
+
+.inv-n-product-card { padding: 16px; }
+.inv-product-topline,
+.inv-product-copy,
+.inv-product-meta,
+.inv-product-actions,
+.inv-detail-heading,
+.inv-detail-identity,
+.inv-detail-status-row,
+.inv-detail-history-heading,
+.inv-native-alert-row,
+.inv-native-history article,
+.inv-mobile-heading,
+.inv-mobile-topbar {
+  display: flex;
+  align-items: center;
+}
+
+.inv-product-topline { justify-content: space-between; }
+.inv-category-tag {
+  padding: 4px 10px;
+  border-radius: var(--inv-pill);
+  color: var(--inv-gray-700);
+  background: var(--inv-gray-100);
   font-size: 12px;
   font-weight: 700;
 }
 
-/* BOTÓN “NUEVO PRODUCTO”: fondo verde #27833b, texto blanco y sombra verde. */
-.inv-native-primary {
-  border: 1px solid #27833b;
-  color: white;
-  background: #27833b;
-  box-shadow: 0 5px 14px rgb(39 131 59 / 17%);
-}
-
-/* BOTÓN SECUNDARIO “MOVIMIENTOS/REVISAR”: fondo blanco, borde gris verdoso y texto verde. */
-.inv-native-outline {
-  border: 1px solid #cbd8ce;
-  color: #276a35;
-  background: white;
-}
-
-/* CAJA DE PESTAÑAS: fondo gris azulado, borde y separación de Inventario, Alertas y Movimientos. */
-.inv-native-tabs {
-  display: flex;
-  gap: 5px;
-  margin-bottom: 20px;
-  padding: 5px;
-  border: 1px solid #e0e6eb;
-  border-radius: 13px;
-  background: #edf1f5;
-}
-
-/* PESTAÑAS INACTIVAS: controla alto, espacio interior, color gris y tipografía. */
-.inv-native-tabs button {
-  display: inline-flex;
-  min-height: 39px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 15px;
-  border: 0;
-  border-radius: 9px;
-  color: #68788a;
-  background: transparent;
-  font: 650 12px "Inter:Semi Bold";
-}
-
-/* PESTAÑA ACTIVA: texto verde sobre caja blanca con sombra ligera. */
-.inv-native-tabs button.active {
-  color: #1f672f;
-  background: white;
-  box-shadow: 0 2px 8px rgb(31 45 61 / 8%);
-}
-
-/* CONTADOR DE PESTAÑA: pequeña cápsula gris que muestra número de productos/alertas. */
-.inv-native-tabs button span {
-  display: inline-grid;
-  min-width: 20px;
-  height: 20px;
-  place-items: center;
-  padding: 0 5px;
-  border-radius: 20px;
-  color: #4b6172;
-  background: #edf1f5;
-  font-size: 10px;
-}
-
-/* BARRA DE HERRAMIENTAS: distribución del buscador y filtros encima de las tarjetas. */
-.inv-native-toolbar {
-  display: grid;
-  gap: 13px;
-  margin-bottom: 15px;
-}
-
-/* CAJA FRONT — BUSCADOR NATIVO: ancho, alto, borde #dce3e9, fondo blanco e icono gris. */
-.inv-native-search {
-  display: flex;
-  min-height: 45px;
-  align-items: center;
-  gap: 10px;
-  padding: 0 13px;
-  border: 1px solid #dce3e9;
-  border-radius: 11px;
-  color: #718092;
-  background: white;
-}
-
-/* TEXTO DEL BUSCADOR: color azul oscuro; el campo no dibuja un segundo borde propio. */
-.inv-native-search input {
-  width: 100%;
-  border: 0;
-  outline: 0;
-  color: #172d43;
-  background: transparent;
-  font-size: 13px;
-}
-
-/* BOTÓN LIMPIAR BUSCADOR: círculo gris claro que contiene la X. */
-.inv-native-search button {
-  display: grid;
-  width: 27px;
-  height: 27px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: #667269;
-  background: #eff2ef;
-}
-
-/* GRUPO DE FILTROS NATIVOS: separación y salto de línea de las cápsulas Todos/Granos/etc. */
-.inv-native-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-/* FILTROS INACTIVOS: cápsulas blancas con borde gris y texto gris azulado. */
-.inv-native-filters button {
-  min-height: 32px;
-  padding: 0 13px;
-  border: 1px solid #dce3e9;
-  border-radius: 99px;
-  color: #607184;
-  background: white;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-/* FILTRO SELECCIONADO: fondo verde #27833b y texto blanco. */
-.inv-native-filters button.active {
-  border-color: #27833b;
-  color: white;
-  background: #27833b;
-}
-
-/* RESUMEN DEL LISTADO: textos “productos encontrados” y “stock bajo”, en gris. */
-.inv-native-summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 16px 1px 10px;
-  color: #718092;
-  font-size: 11px;
-}
-
-/* NÚMERO DESTACADO DEL RESUMEN: color azul oscuro y tamaño un poco mayor. */
-.inv-native-summary strong {
-  color: #20364b;
-  font-size: 13px;
-}
-
-/* TARJETAS NATIVAS: ancho de columnas, separación y tarjeta de producto. */
-/* CUADRÍCULA DE PRODUCTOS NATIVA: dos columnas en escritorio; ajusta gap para separarlas. */
-.inv-native-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-}
-
-/* CAJA FRONT — TARJETA DE PRODUCTO NATIVA: fondo blanco, borde gris #e0e6eb, esquinas 15px y sombra. */
-.inv-n-product-card {
-  min-width: 0;
-  padding: 15px;
-  border: 1px solid #e0e6eb;
-  border-radius: 15px;
-  background: white;
-  box-shadow: 0 4px 15px rgb(25 48 30 / 4%);
-}
-
-/* FILA SUPERIOR DE TARJETA: coloca categoría a la izquierda y cantidad a la derecha. */
-.inv-product-topline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-/* ETIQUETAS DE CATEGORÍA Y STOCK: comparten forma de cápsula y tipografía pequeña. */
-.inv-category-tag,
 .inv-stock-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-radius: 99px;
-  font-size: 10px;
-  font-weight: 750;
+  padding: 4px 10px;
+  border-radius: var(--inv-pill);
+  color: var(--inv-primary-700);
+  background: var(--inv-primary-100);
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* CÁPSULA DE CATEGORÍA: fondo gris verdoso claro y texto gris. */
-.inv-category-tag {
-  padding: 5px 9px;
-  color: #627267;
-  background: #f1f4f1;
-}
-
-/* CÁPSULA DE EXISTENCIAS NORMALES: fondo verde pálido y texto verde oscuro. */
-.inv-stock-pill {
-  padding: 5px 9px;
-  color: #1f672f;
-  background: #e4f3e7;
-}
-
-/* CÁPSULA DE STOCK BAJO: cambia a ámbar #a76500 sobre amarillo claro #fff4dd. */
 .inv-stock-pill.low {
-  color: #a76500;
-  background: #fff4dd;
+  color: var(--inv-warning);
+  background: var(--inv-accent);
 }
 
-/* CUERPO DE TARJETA: alinea fotografía/icono con nombre y código del producto. */
 .inv-product-copy {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 11px;
-  padding: 13px 0 14px;
+  gap: 12px;
+  margin: 16px 0;
 }
 
-/* CAJA DE FOTO/ICONO: tamaño 43×43, fondo verde claro e icono verde cuando no hay imagen. */
 .inv-product-glyph,
-.inv-product-photo {
+.inv-detail-placeholder {
   display: grid;
+  width: 48px;
+  height: 48px;
   flex: 0 0 auto;
-  width: 43px;
-  height: 43px;
   place-items: center;
-  overflow: hidden;
-  border-radius: 12px;
-  color: #1f672f;
-  background: #e4f3e7;
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-primary-700);
+  background: var(--inv-primary-100);
 }
 
-/* FOTOGRAFÍA DEL PRODUCTO: recorta la imagen para cubrir la caja sin deformarla. */
-.inv-product-photo {
+.inv-product-photo,
+.inv-detail-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--inv-radius-md);
   object-fit: cover;
 }
 
-/* BLOQUE DE NOMBRE Y CÓDIGO: permite que el texto ocupe el espacio disponible. */
-.inv-product-title {
-  min-width: 0;
-}
-
-/* NOMBRE DEL PRODUCTO: texto azul oscuro, tamaño 14px y ajuste de palabras largas. */
-.inv-product-title h3 {
-  overflow-wrap: anywhere;
-  margin: 0 0 3px;
-  color: #21374a;
-  font-size: 14px;
-  line-height: 1.25;
-}
-
-/* CÓDIGO DEL PRODUCTO: texto pequeño y gris debajo del nombre. */
-.inv-product-title p {
+.inv-product-title { min-width: 0; }
+.inv-product-title h3,
+.inv-detail-name h2 {
   margin: 0;
-  color: #718092;
-  font-size: 10px;
+  color: var(--inv-gray-900);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-/* ETIQUETA EXTRA DE CATEGORÍA: oculta en el diseño nativo; se reserva para el diseño móvil. */
-.inv-product-category-mobile {
-  display: none;
-}
+.inv-product-title p { margin: 4px 0 0; color: var(--inv-gray-500); }
+.inv-product-category-mobile { display: none; }
 
-/* PIE DE TARJETA: separador y fila con precio, vencimiento y botón Ajustar. */
 .inv-product-meta {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-top: 11px;
-  border-top: 1px solid #edf0f2;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--inv-border);
 }
 
-/* COLUMNAS DE PRECIO/VENCIMIENTO: apilan etiqueta y dato. */
-.inv-product-meta div {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-}
+.inv-product-meta div { display: grid; }
+.inv-product-meta span { color: var(--inv-gray-500); font-size: 12px; }
+.inv-product-meta strong { color: var(--inv-gray-900); font-size: 14px; }
+.inv-product-actions { gap: 8px; }
+.inv-adjust-button { color: var(--inv-primary-700); background: var(--inv-primary-50); border-color: var(--inv-primary-100); }
+.inv-view-button { min-width: 44px; }
 
-/* ETIQUETAS “PRECIO” Y “VENCIMIENTO”: gris claro y tamaño pequeño. */
-.inv-product-meta span {
-  color: #8793a0;
-  font-size: 9px;
-}
+.inv-due-expired { color: var(--inv-error); }
+.inv-due-soon { color: var(--inv-warning); }
+.inv-due-future { color: var(--inv-primary-700); }
+.inv-due-unknown { color: var(--inv-gray-500); }
 
-/* VALORES DE PRECIO/FECHA: texto oscuro y sin salto de línea. */
-.inv-product-meta strong {
-  color: #283e50;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-/* BOTÓN AJUSTAR: caja de fondo verde muy pálido, borde verde y texto verde oscuro. */
-.inv-adjust-button {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: center;
-  gap: 5px;
-  margin-left: auto;
-  padding: 0 10px;
-  border: 1px solid #c2dac7;
-  border-radius: 9px;
-  color: #276a35;
-  background: #f2f8f3;
-  font-size: 10px;
-  font-weight: 750;
-}
-
-/* ESTADO VACÍO NATIVO: caja punteada que aparece cuando la búsqueda no encuentra productos. */
-.inv-native-empty {
-  grid-column: 1 / -1;
-  padding: 42px 18px;
-  border: 1px dashed #ced8df;
-  border-radius: 14px;
-  color: #718092;
-  background: white;
+.inv-native-empty,
+.inv-mobile-empty,
+.inv-detail-no-history {
+  border: 1px dashed var(--inv-gray-300);
+  border-radius: var(--inv-radius-lg);
+  color: var(--inv-gray-500);
+  background: var(--inv-surface);
   text-align: center;
-  font-size: 13px;
 }
 
-/* ALERTAS E HISTORIAL NATIVOS: listas y etiquetas de movimientos. */
-/* SUBPESTAÑAS NATIVAS: separa Stock bajo y Vencimientos dentro de Alertas. */
-.inv-native-subtabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-/* SUBPESTAÑAS INACTIVAS: botones blancos con borde gris. */
-.inv-native-subtabs button {
-  min-height: 34px;
-  padding: 0 13px;
-  border: 1px solid #dce3e9;
-  border-radius: 9px;
-  color: #607184;
-  background: white;
-  font-size: 11px;
-}
-
-/* SUBPESTAÑA ACTIVA: borde verde y fondo verde pálido. */
-.inv-native-subtabs button.active {
-  border-color: #27833b;
-  color: #1f672f;
-  background: #f2f8f3;
-}
-
-/* PÁGINA DE ALERTAS NATIVA: pequeño espacio alrededor del listado de alertas. */
-.inv-native-alert-page {
-  padding: 3px 0;
-}
-
-/* CAJA FRONT — FILA DE ALERTA NATIVA: tarjeta blanca con borde gris; contiene producto, dato y acción. */
-.inv-native-alert-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 14px 15px;
-  border: 1px solid #e0e6eb;
-  border-radius: 12px;
-  background: white;
-}
-
-/* SEPARACIÓN ENTRE ALERTAS: añade margen solo entre filas consecutivas. */
-.inv-native-alert-row+.inv-native-alert-row {
-  margin-top: 9px;
-}
-
-/* TEXTO DE ALERTA: permite que el bloque del nombre se expanda. */
-.inv-native-alert-row div {
-  display: grid;
-  flex: 1;
-  gap: 4px;
-}
-
-/* NOMBRE EN ALERTAS: color azul oscuro y tamaño 13px. */
-.inv-native-alert-row strong {
-  color: #24394c;
-  font-size: 13px;
-}
-
-/* DETALLES DE ALERTA: categoría, código, cantidad y fecha con texto gris azulado. */
+.inv-native-empty { grid-column: 1 / -1; padding: 48px 24px; }
+.inv-native-alert-page { flex-direction: column; }
+.inv-native-subtabs { flex-wrap: wrap; }
+.inv-native-alert-row { justify-content: space-between; padding: 16px; }
+.inv-native-alert-row div,
+.inv-native-history article div { display: grid; }
+.inv-native-alert-row strong,
+.inv-native-history strong { color: var(--inv-gray-900); }
 .inv-native-alert-row span,
-.inv-native-alert-row p {
-  color: #748293;
-  font-size: 11px;
-}
-
-/* PÁRRAFO DE ALERTA: elimina margen por defecto del navegador. */
-.inv-native-alert-row p {
-  margin: 0;
-}
-
-/* LISTA DE MOVIMIENTOS NATIVA: controla la distancia vertical entre tarjetas del historial. */
-.inv-native-history {
-  display: grid;
-  gap: 9px;
-}
-
-/* CAJA FRONT — MOVIMIENTO NATIVO: tarjeta con producto a la izquierda y cambio de stock a la derecha. */
-.inv-native-history article {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 15px;
-  padding: 14px;
-  border: 1px solid #e0e6eb;
-  border-radius: 12px;
-  background: white;
-}
-
-/* DATOS DEL MOVIMIENTO: agrupa nombre, código, motivo y observaciones. */
-.inv-native-history article div {
-  display: grid;
-  gap: 4px;
-}
-
-/* PRODUCTO EN HISTORIAL: título azul oscuro. */
-.inv-native-history strong {
-  color: #24394c;
-  font-size: 13px;
-}
-
-/* METADATOS DEL HISTORIAL: código, motivo, fecha y observaciones en gris. */
 .inv-native-history span,
 .inv-native-history small,
-.inv-native-history p {
-  color: #748293;
-  font-size: 10px;
-}
+.inv-native-history p { color: var(--inv-gray-500); }
+.inv-native-history { flex-direction: column; }
+.inv-native-history article { justify-content: space-between; padding: 16px; }
+.inv-native-history b { color: var(--inv-primary-700); }
 
-/* OBSERVACIÓN DEL MOVIMIENTO: elimina el margen automático. */
-.inv-native-history p {
-  margin: 0;
-}
-
-/* CAMBIO DE EXISTENCIAS: texto verde que muestra cantidad anterior → nueva. */
-.inv-native-history b {
-  align-self: center;
-  color: #276a35;
-  font-size: 12px;
-}
-
-/* FECHA/HORA DEL MOVIMIENTO: ocupa la fila completa debajo del resto de datos. */
-.inv-native-history small {
-  grid-column: 1 / -1;
-}
-
-/* ============================================================
-   SECCIÓN 03 — DISEÑO MÓVIL ORIGINAL DE fin.html
-   Modifica: marco tipo teléfono, barra superior, marca, avatar,
-   buscador, filtros y tarjetas del diseño verde independiente.
-   Edita .inv-mobile-* para cambiar esta presentación sin alterar
-   el diseño integrado de Mercasoft.
-   ============================================================ */
-/* FONDO EXTERIOR MÓVIL: gris verdoso #e9eee9 que rodea la maqueta de teléfono. */
 .inv-mobile {
-  display: flex;
-  min-height: 100dvh;
-  justify-content: center;
-  background: #e9eee9;
-  font-family: "DM Sans", Inter, Arial, sans-serif;
+  min-height: 100%;
+  display: grid;
+  place-items: start center;
+  padding: 24px;
+  background: var(--inv-gray-100);
 }
 
-/* MARCO DEL TELÉFONO: limita el diseño a 460px y aplica fondo #f7f9f7. */
 .inv-mobile-frame {
-  position: relative;
-  display: flex;
   width: min(100%, 460px);
-  min-height: 100dvh;
-  flex-direction: column;
+  min-height: 760px;
   overflow: hidden;
-  background: #f7f9f7;
-  box-shadow: 0 0 50px rgb(20 50 30 / 10%);
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-lg);
+  background: var(--inv-surface);
+  box-shadow: var(--inv-shadow-lg);
 }
 
-/* BARRA SUPERIOR MÓVIL: caja blanca fija arriba con marca, alertas y avatar. */
 .inv-mobile-topbar {
-  position: sticky;
-  z-index: 5;
-  top: 0;
-  display: flex;
-  height: 76px;
-  flex: 0 0 76px;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-bottom: 1px solid #e2e7e3;
-  background: rgb(255 255 255 / 96%);
-  backdrop-filter: blur(14px);
+  height: 72px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--inv-border);
+  background: var(--inv-surface);
 }
 
-/* CAJA DEL ICONO DE TIENDA: cuadrado verde pálido con icono verde. */
-.inv-mobile-brand-mark {
+.inv-mobile-brand-mark,
+.inv-mobile-avatar,
+.inv-mobile-icon-button {
   display: grid;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
   place-items: center;
-  border-radius: 14px;
-  color: #1f672f;
-  background: #e4f3e7;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-primary-700);
+  background: var(--inv-primary-100);
 }
 
-/* TEXTO DE MARCA: elimina márgenes de los párrafos del encabezado. */
-.inv-mobile-brand-copy p {
-  margin: 0;
-}
-
-/* NOMBRE DE LA TIENDA: texto oscuro que aparece al lado del icono de tienda. */
-.inv-mobile-store-name {
-  margin-top: 2px !important;
-  color: #17231a;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-/* BOTONES DE CABECERA MÓVIL: marco blanco y borde gris para alertas/avatar. */
+.inv-mobile-brand-mark { width: 44px; height: 44px; }
+.inv-mobile-brand-copy { flex: 1; }
+.inv-mobile-store-name { margin: 0; font-weight: 700; }
 .inv-mobile-icon-button,
-.inv-mobile-avatar {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  place-items: center;
-  border: 1px solid #e2e7e3;
-  border-radius: 13px;
-  color: #667269;
-  background: white;
-}
-
-/* BOTÓN DE NOTIFICACIONES: permite ubicar el contador rojo sobre la campana. */
-.inv-mobile-notifications {
-  position: relative;
-  margin-left: auto;
-}
-
-/* CONTADOR ROJO: burbuja que muestra el número de productos con alertas. */
+.inv-mobile-avatar { width: 44px; height: 44px; }
+.inv-mobile-avatar { color: var(--inv-surface); background: var(--inv-primary-700); border-radius: var(--inv-pill); font-weight: 700; }
+.inv-mobile-notifications { position: relative; background: var(--inv-surface); }
 .inv-mobile-notifications span {
   position: absolute;
-  top: -5px;
+  top: -4px;
   right: -4px;
   display: grid;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   place-items: center;
-  border: 2px solid white;
-  border-radius: 50%;
-  color: white;
-  background: #df5a43;
-  font-size: 9px;
-  font-weight: 800;
+  border-radius: var(--inv-pill);
+  color: var(--inv-surface);
+  background: var(--inv-error);
+  font-size: 10px;
 }
 
-/* AVATAR: caja verde #1f672f con iniciales blancas en la esquina superior derecha. */
-.inv-mobile-avatar {
-  border: 0;
-  color: white;
-  background: #1f672f;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-/* CAJA DE CONTENIDO MÓVIL: relleno interior y espacio inferior para no tapar con la navegación. */
-.inv-mobile-content {
-  flex: 1;
-  padding: 23px 18px 104px;
-}
-
-/* FILA DEL TÍTULO MÓVIL: separa el título de la acción Nuevo. */
-.inv-mobile-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-/* TÍTULO MÓVIL: tamaño, color oscuro y altura de Inventario/Alertas/Movimientos. */
-.inv-mobile-heading h1 {
-  margin: 3px 0 0;
-  color: #17231a;
-  font-size: 29px;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-
-/* BOTÓN NUEVO: caja verde #1f672f con texto blanco y sombra. */
+.inv-mobile-content { padding: 16px; padding-bottom: 88px; }
+.inv-mobile-heading { justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.inv-mobile-heading h1 { margin: 4px 0 0; font-size: 24px; }
 .inv-mobile-add {
   display: inline-flex;
-  height: 42px;
   align-items: center;
   gap: 6px;
+  border: 0;
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-surface);
+  background: var(--inv-cta);
   padding: 0 14px;
-  border: 0;
-  border-radius: 12px;
-  color: white;
-  background: #1f672f;
-  box-shadow: 0 7px 16px rgb(31 103 47 / 18%);
-  font-size: 12px;
-  font-weight: 750;
+  font-weight: 700;
 }
 
-/* CAJA FRONT — BUSCADOR MÓVIL: alto 49px, fondo blanco, borde gris y sombra suave. */
-.inv-mobile-search {
-  display: flex;
-  height: 49px;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 0 14px;
-  border: 1px solid #e2e7e3;
-  border-radius: 15px;
-  color: #89928b;
-  background: white;
-  box-shadow: 0 3px 12px rgb(30 50 35 / 4%);
-}
-
-/* CAMPO DE TEXTO MÓVIL: texto oscuro y sin borde interno. */
-.inv-mobile-search input {
-  width: 100%;
-  border: 0;
-  outline: 0;
-  color: #17231a;
-  background: transparent;
-  font-size: 13px;
-}
-
-/* BOTÓN X DEL BUSCADOR MÓVIL: círculo gris claro para borrar la consulta. */
-.inv-mobile-search button {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: #667269;
-  background: #eff2ef;
-}
-
-/* CARRUSEL DE FILTROS MÓVIL: fila desplazable horizontalmente. */
-.inv-mobile-filters {
-  display: flex;
-  gap: 8px;
-  margin: 14px -18px 0;
-  padding: 0 18px 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-/* CÁPSULAS DE FILTRO MÓVIL INACTIVAS: fondo blanco, borde gris y texto gris. */
+.inv-mobile-search { width: 100%; margin-bottom: 12px; padding-left: 12px; }
+.inv-mobile-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .inv-mobile-filters button {
-  display: inline-flex;
-  height: 36px;
+  min-height: 44px;
   flex: 0 0 auto;
-  align-items: center;
-  gap: 5px;
-  padding: 0 14px;
-  border: 1px solid #e2e7e3;
-  border-radius: 99px;
-  color: #667269;
-  background: white;
-  font-size: 11px;
-  font-weight: 650;
+  padding: 0 12px;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-pill);
+  background: var(--inv-surface);
 }
-
-/* FILTRO MÓVIL SELECCIONADO: fondo verde y letras blancas. */
 .inv-mobile-filters button.active {
-  border-color: #1f672f;
-  color: white;
-  background: #1f672f;
+  border-color: var(--inv-primary-700);
+  color: var(--inv-surface);
+  background: var(--inv-primary-700);
 }
-
-/* RESUMEN MÓVIL: distribuye cantidad de resultados y texto “Actualizado ahora”. */
-.inv-mobile-result-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 19px 1px 10px;
-  color: #667269;
-  font-size: 10px;
-}
-
-/* CANTIDAD DE PRODUCTOS MÓVIL: texto oscuro más visible. */
-.inv-mobile-result-summary p {
-  margin: 0;
-  color: #17231a;
-  font-size: 12px;
-}
-
-/* TEXTO SECUNDARIO DEL RESUMEN: gris suave. */
-.inv-mobile-result-summary span {
-  color: #7f8b82;
-}
-
-/* LISTADOS MÓVILES: separación entre tarjetas de productos y alertas. */
+.inv-mobile-result-summary { display: flex; justify-content: space-between; color: var(--inv-gray-500); }
+.inv-mobile-result-summary p { margin: 12px 0; }
+.inv-mobile-result-summary strong { color: var(--inv-gray-900); }
 .inv-mobile-product-list,
-.inv-mobile-alert-list {
-  display: grid;
-  gap: 12px;
-}
+.inv-mobile-alert-list,
+.inv-mobile-history { display: grid; gap: 12px; }
+.inv-m-product-card { padding: 16px; }
+.inv-mobile-empty { padding: 32px 16px; }
+.inv-mobile-empty h3 { margin: 8px 0 4px; }
+.inv-mobile-empty p { margin: 0; }
 
-/* CAJA FRONT — TARJETA DE PRODUCTO MÓVIL: blanco, borde #e2e7e3, radio 18px y sombra. */
-.inv-m-product-card {
-  padding: 15px;
-  border: 1px solid #e2e7e3;
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 5px 18px rgb(25 48 30 / 5%);
-}
-
-/* DISTRIBUCIÓN DE FOTO/NOMBRE EN MÓVIL: separación y relleno vertical de la tarjeta. */
-.inv-mobile .inv-product-copy {
-  gap: 11px;
-  padding: 13px 0 14px;
-}
-
-/* NOMBRE DEL PRODUCTO MÓVIL: color oscuro y letra de 15px. */
-.inv-mobile .inv-product-title h3 {
-  color: #17231a;
-  font-size: 15px;
-}
-
-/* CÓDIGO DEL PRODUCTO MÓVIL: texto gris debajo del nombre. */
-.inv-mobile .inv-product-title p {
-  color: #667269;
-  font-size: 10px;
-}
-
-/* PIE DE TARJETA MÓVIL: espacio entre precio, fecha y botón Ajustar. */
-.inv-mobile .inv-product-meta {
-  gap: 13px;
-  padding-top: 12px;
-  border-top-color: #e2e7e3;
-}
-
-/* ETIQUETAS PRECIO/VENCIMIENTO EN MÓVIL: texto gris de 9px. */
-.inv-mobile .inv-product-meta span {
-  color: #667269;
-  font-size: 9px;
-}
-
-/* VALORES PRECIO/VENCIMIENTO EN MÓVIL: texto oscuro compacto de 10px. */
-.inv-mobile .inv-product-meta strong {
-  color: #17231a;
-  font-size: 10px;
-}
-
-/* BOTÓN AJUSTAR EN MÓVIL: reduce relleno y letra para que quepa en la tarjeta. */
-.inv-mobile .inv-adjust-button {
-  min-height: 32px;
-  padding: 0 9px;
-  font-size: 10px;
-}
-
-/* ESTADO VACÍO MÓVIL: caja de mensaje cuando no hay resultados o alertas. */
-.inv-mobile-empty {
-  padding: 42px 15px;
-  color: #667269;
-  text-align: center;
-}
-
-/* ICONO DEL ESTADO VACÍO: centra el dibujo. */
-.inv-mobile-empty svg {
-  margin: 0 auto 10px;
-}
-
-/* TÍTULO DEL ESTADO VACÍO: texto oscuro. */
-.inv-mobile-empty h3 {
-  margin: 0 0 5px;
-  color: #17231a;
-  font-size: 14px;
-}
-
-/* DESCRIPCIÓN DEL ESTADO VACÍO: texto pequeño. */
-.inv-mobile-empty p {
-  margin: 0;
-  font-size: 11px;
-}
-
-/* CONTADOR DE ALERTAS: caja amarilla suave con número ámbar. */
 .inv-mobile-alert-count {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  border-radius: 14px;
-  color: #a86200;
-  background: #fff4dd;
-  font-size: 15px;
-  font-weight: 800;
+  border-radius: var(--inv-pill);
+  color: var(--inv-warning);
+  background: var(--inv-accent);
+  font-weight: 700;
 }
-
-/* SELECTOR DE ALERTAS: fondo gris con dos espacios Stock bajo/Vencimientos. */
 .inv-mobile-segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
-  margin: 22px 0 18px;
+  margin-bottom: 12px;
   padding: 4px;
-  border-radius: 14px;
-  background: #e9ede9;
+  border-radius: var(--inv-radius-md);
+  background: var(--inv-gray-100);
 }
-
-/* OPCIÓN DE ALERTA INACTIVA: texto gris sobre fondo transparente. */
-.inv-mobile-segmented button {
-  height: 40px;
-  border: 0;
-  border-radius: 11px;
-  color: #667269;
-  background: transparent;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-/* OPCIÓN DE ALERTA ACTIVA: texto verde oscuro sobre caja blanca. */
-.inv-mobile-segmented button.active {
-  color: #12391e;
-  background: white;
-  box-shadow: 0 3px 10px rgb(20 40 25 / 8%);
-}
-
-/* CAJA FRONT — TARJETA DE ALERTA MÓVIL: tarjeta blanca con borde y sombra. */
-.inv-mobile-alert-card {
-  display: flex;
-  gap: 12px;
-  padding: 15px;
-  border: 1px solid #e2e7e3;
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 5px 18px rgb(25 48 30 / 5%);
-}
-
-/* ICONO DE ADVERTENCIA: caja amarilla suave con icono ámbar. */
+.inv-mobile-segmented button { border: 0; border-radius: var(--inv-radius-sm); background: transparent; }
+.inv-mobile-segmented button.active { color: var(--inv-primary-700); background: var(--inv-surface); }
+.inv-mobile-alert-card { display: flex; gap: 12px; padding: 16px; }
 .inv-mobile-warning-icon {
   display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
   place-items: center;
-  border-radius: 13px;
-  color: #d78b11;
-  background: #fff4dd;
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-warning);
+  background: var(--inv-accent);
 }
-
-/* CONTENIDO DE ALERTA: bloque flexible que evita desbordar nombres largos. */
-.inv-mobile-alert-copy {
-  min-width: 0;
-  flex: 1;
-}
-
-/* CATEGORÍA DE ALERTA: etiqueta verde en mayúsculas. */
-.inv-mobile-alert-copy>span {
-  display: block;
-  margin-bottom: 4px;
-  color: #27833b;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* NOMBRE DEL PRODUCTO EN ALERTA: encabezado de 14px. */
-.inv-mobile-alert-copy h3 {
-  margin: 0 0 3px;
-  font-size: 14px;
-}
-
-/* EXPLICACIÓN DE ALERTA: cantidad/minimo o texto de vencimiento en gris. */
-.inv-mobile-alert-copy p {
-  margin: 0;
-  color: #667269;
-  font-size: 10px;
-}
-
-/* FONDO DE BARRA DE STOCK: canal gris claro de la barra de progreso. */
-.inv-mobile-stock-bar {
-  height: 5px;
-  margin-top: 10px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: #edf0ed;
-}
-
-/* NIVEL DE STOCK: tramo ámbar cuyo ancho se calcula en React. */
-.inv-mobile-stock-bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #d78b11;
-}
-
-/* ACCIONES DE ALERTA: separa los botones Ver producto y Ajustar/Revisar. */
-.inv-mobile-alert-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-/* BOTONES DENTRO DE ALERTAS MÓVILES: reduce alto y tamaño de letra. */
-.inv-mobile .inv-primary-button,
-.inv-mobile .inv-secondary-button {
-  min-height: 37px;
-  padding: 0 12px;
-  font-size: 10px;
-}
-
-/* BOTÓN SECUNDARIO DE ALERTA MÓVIL: ocupa el espacio flexible disponible. */
-.inv-mobile .inv-secondary-button {
-  flex: 1;
-}
-
-/* LISTADO DEL HISTORIAL MÓVIL: margen superior y separación entre movimientos. */
-.inv-mobile-history {
-  display: grid;
-  gap: 9px;
-  margin-top: 18px;
-}
-
-/* CAJA FRONT — MOVIMIENTO MÓVIL: producto, cantidades y fecha en tarjeta blanca. */
+.inv-mobile-alert-copy { min-width: 0; flex: 1; }
+.inv-mobile-alert-copy h3 { margin: 4px 0; }
+.inv-mobile-alert-copy p { color: var(--inv-gray-500); }
+.inv-mobile-stock-bar { height: 8px; overflow: hidden; border-radius: var(--inv-pill); background: var(--inv-gray-100); }
+.inv-mobile-stock-bar span { display: block; height: 100%; background: var(--inv-warning); }
+.inv-mobile-alert-actions { display: flex; gap: 8px; margin-top: 12px; }
 .inv-mobile-history article {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px 10px;
-  padding: 13px;
-  border: 1px solid #e2e7e3;
-  border-radius: 13px;
-  background: white;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-md);
+  background: var(--inv-surface);
 }
-
-/* BLOQUE DE INFORMACIÓN DEL MOVIMIENTO MÓVIL: datos agrupados verticalmente. */
-.inv-mobile-history article div {
-  display: grid;
-  gap: 4px;
-}
-
-/* NOMBRE DE PRODUCTO EN HISTORIAL MÓVIL: texto destacado. */
-.inv-mobile-history strong {
-  font-size: 12px;
-}
-
-/* TEXTO SECUNDARIO DEL HISTORIAL MÓVIL: código, motivo, observaciones y hora en gris. */
+.inv-mobile-history b { color: var(--inv-primary-700); }
 .inv-mobile-history span,
-.inv-mobile-history p,
-.inv-mobile-history small {
-  color: #667269;
-  font-size: 9px;
-}
-
-/* OBSERVACIONES DEL HISTORIAL MÓVIL: elimina margen automático. */
-.inv-mobile-history p {
-  margin: 0;
-}
-
-/* CANTIDADES DEL HISTORIAL MÓVIL: cambio verde anterior → nuevo. */
-.inv-mobile-history b {
-  align-self: center;
-  color: #1f672f;
-  font-size: 11px;
-}
-
-/* FECHA DEL MOVIMIENTO MÓVIL: fila completa debajo de la información. */
-.inv-mobile-history small {
-  grid-column: 1 / -1;
-}
-
-/* CAJA FRONT — NAVEGACIÓN INFERIOR: barra fija de Inicio/Inventario/Alertas/Movimientos. */
+.inv-mobile-history small,
+.inv-mobile-history p { color: var(--inv-gray-500); }
 .inv-mobile-bottom-nav {
-  position: fixed;
-  z-index: 8;
+  position: sticky;
   bottom: 0;
-  left: 50%;
+  z-index: 5;
   display: grid;
-  width: min(100%, 460px);
-  height: calc(78px + env(safe-area-inset-bottom));
   grid-template-columns: repeat(4, 1fr);
-  padding: 8px 9px calc(8px + env(safe-area-inset-bottom));
-  border-top: 1px solid #e2e7e3;
-  background: rgb(255 255 255 / 97%);
-  box-shadow: 0 -8px 30px rgb(20 40 25 / 7%);
-  transform: translateX(-50%);
-  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--inv-border);
+  background: var(--inv-surface);
 }
-
-/* BOTONES DE NAVEGACIÓN: icono y texto centrados; gris cuando están inactivos. */
 .inv-mobile-bottom-nav button {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
   border: 0;
-  color: #8b958d;
+  color: var(--inv-gray-500);
   background: transparent;
-  font-size: 9px;
-  font-weight: 650;
+  font-size: 12px;
 }
-
-/* PESTAÑA INFERIOR ACTIVA: cambia icono/texto a verde. */
-.inv-mobile-bottom-nav button.active {
-  color: #1f672f;
-}
-
-/* RAYA VERDE SUPERIOR: marca visualmente cuál pestaña está seleccionada. */
-.inv-mobile-bottom-nav button.active::before {
-  position: absolute;
-  top: -8px;
-  width: 30px;
-  height: 3px;
-  border-radius: 0 0 4px 4px;
-  background: #1f672f;
-  content: "";
-}
-
-/* PUNTO ROJO DE ALERTA: pequeño indicador sobre el acceso Alertas. */
+.inv-mobile-bottom-nav button.active { color: var(--inv-primary-700); }
 .inv-mobile-bottom-nav i {
   position: absolute;
-  top: 5px;
-  right: calc(50% - 17px);
-  width: 7px;
-  height: 7px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #e15e46;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--inv-pill);
+  background: var(--inv-error);
+  transform: translate(12px, -14px);
 }
 
-/* ============================================================
-   SECCIÓN 04 — VENTANAS MODALES Y FORMULARIOS
-   Modifica: fondo oscuro, panel emergente, formulario de alta,
-   formulario de ajuste, campos, botones, selector de motivos,
-   carga de fotografía y mensajes temporales.
-   Los cambios aquí afectan a las dos presentaciones.
-   ============================================================ */
-/* FONDO OSCURO DEL MODAL: capa sobre toda la pantalla; rgba(16,27,18,.58) controla oscurecimiento. */
 .inv-modal-backdrop {
   position: fixed;
-  z-index: 100;
   inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-top: 12px;
-  background: rgb(16 27 18 / 58%);
-  backdrop-filter: blur(3px);
-  animation: inv-fade-in 0.18s ease;
-}
-
-/* CAJA FRONT — VENTANA MODAL: panel blanco de alta/ajuste, ancho máximo 560px y scroll vertical. */
-.inv-modal {
-  width: min(100%, 560px);
-  max-height: min(94dvh, 900px);
-  padding: 10px 22px calc(22px + env(safe-area-inset-bottom));
-  overflow-y: auto;
-  border-radius: 24px 24px 0 0;
-  color: #17231a;
-  background: white;
-  box-shadow: 0 25px 70px rgb(0 0 0 / 20%);
-  animation: inv-slide-up 0.25s ease;
-}
-
-/* TIRADOR DEL MODAL: pequeña línea gris que decora la parte superior del panel. */
-.inv-sheet-handle {
-  width: 42px;
-  height: 4px;
-  margin: 0 auto 17px;
-  border-radius: 99px;
-  background: #d9ded9;
-}
-
-/* ENCABEZADO DEL MODAL: distribuye título y botón cerrar. */
-.inv-modal-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 15px;
-}
-
-/* TÍTULO DEL MODAL: texto del formulario Agregar producto o Ajustar existencias. */
-.inv-modal-heading h2 {
-  margin: 3px 0 0;
-  font-size: 21px;
-  letter-spacing: -0.025em;
-}
-
-/* BOTÓN CERRAR MODAL: caja blanca con borde gris y una X gris. */
-.inv-close-button {
+  z-index: 50;
   display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
   place-items: center;
-  border: 1px solid #e2e7e3;
-  border-radius: 12px;
-  color: #667269;
-  background: white;
+  padding: 16px;
+  background: var(--inv-backdrop);
+  backdrop-filter: blur(4px);
 }
 
-/* CAJA DEL PRODUCTO SELECCIONADO: fondo gris verdoso con icono, nombre y código. */
-.inv-selected-product {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px;
-  border-radius: 12px;
-  background: #f5f8f5;
+.inv-modal {
+  width: min(100%, 620px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius-lg);
+  background: var(--inv-surface-elevated);
+  box-shadow: var(--inv-shadow-lg);
 }
 
-/* CONTENIDO DE LA CAJA SELECCIONADA: apila nombre y código. */
-.inv-selected-product>div:last-child {
+.inv-sheet-handle { display: none; }
+.inv-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.inv-modal-heading h2 { margin: 4px 0 16px; font-size: 24px; }
+.inv-close-button {
+  width: 44px;
+  height: 44px;
   display: grid;
-  gap: 3px;
+  place-items: center;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-pill);
+  color: var(--inv-gray-700);
+  background: var(--inv-surface);
 }
 
-/* NOMBRE EN MODAL DE AJUSTE: texto oscuro destacado. */
-.inv-selected-product strong {
-  font-size: 12px;
-}
-
-/* CÓDIGO EN MODAL DE AJUSTE: texto gris pequeño. */
-.inv-selected-product span {
-  color: #667269;
-  font-size: 10px;
-}
-
-/* CAJA DE CANTIDADES: organiza Cantidad actual y Nueva cantidad en dos columnas. */
-.inv-quantity-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-/* ETIQUETAS DE CAMPOS: tipografía, color y separación de los títulos de cada input. */
-.inv-quantity-grid label,
-.inv-form-grid label,
-.inv-notes-field {
-  display: grid;
-  gap: 7px;
-  color: #17231a;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-/* CAJAS DE TEXTO/SELECTOR: fondo blanco, borde gris, altura y color de texto. */
-.inv-quantity-grid input,
-.inv-form-grid input,
-.inv-form-grid select,
-.inv-notes-field textarea {
-  width: 100%;
-  min-height: 43px;
-  padding: 0 11px;
-  border: 1px solid #dce2dd;
-  border-radius: 10px;
-  outline: none;
-  color: #17231a;
-  background: white;
-  font-size: 12px;
-}
-
-/* CAMPO ENFOCADO: borde verde y halo verde claro cuando el cursor está dentro. */
-.inv-quantity-grid input:focus,
-.inv-form-grid input:focus,
-.inv-form-grid select:focus,
-.inv-notes-field textarea:focus {
-  border-color: #27833b;
-  box-shadow: 0 0 0 3px #e4f3e7;
-}
-
-/* CAMPO BLOQUEADO: cantidad actual en gris porque solo es informativa. */
-.inv-quantity-grid input:disabled {
-  color: #7e8880;
-  background: #f2f4f2;
-}
-
-/* GRUPO DE MOTIVOS: espacio del selector Rotura/Vencimiento/Robo/Error de conteo. */
-.inv-reasons {
-  margin: 17px 0 0;
-  padding: 0;
-  border: 0;
-}
-
-/* TÍTULO “MOTIVO DEL AJUSTE”: tamaño y peso de letra. */
-.inv-reasons legend {
-  margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* CUADRÍCULA DE MOTIVOS: dos columnas de opciones. */
-.inv-reason-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-/* CAJA DE MOTIVO INACTIVA: botón blanco con borde gris y texto gris. */
-.inv-reason-grid button {
-  display: flex;
-  height: 39px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 10px;
-  border: 1px solid #e2e7e3;
-  border-radius: 10px;
-  color: #667269;
-  background: white;
-  font-size: 10px;
-  font-weight: 650;
-  text-align: left;
-}
-
-/* CÍRCULO DEL MOTIVO: indicador sin seleccionar con borde gris. */
-.inv-reason-grid button span {
-  width: 10px;
-  height: 10px;
-  border: 2px solid #b6beb8;
-  border-radius: 50%;
-}
-
-/* CAJA DE MOTIVO SELECCIONADA: borde verde, texto verde y fondo verde pálido. */
-.inv-reason-grid button.active {
-  border-color: #27833b;
-  color: #1f672f;
-  background: #f2f8f3;
-}
-
-/* CÍRCULO DEL MOTIVO SELECCIONADO: anillo verde más grueso. */
-.inv-reason-grid button.active span {
-  border: 3px solid #27833b;
-}
-
-/* CAMPO OBSERVACIONES: margen superior del área de texto. */
-.inv-notes-field {
-  margin-top: 15px;
-}
-
-/* AYUDA DEL CAMPO OBSERVACIONES: texto gris aclaratorio. */
-.inv-notes-field small {
-  margin-left: 3px;
-  color: #919991;
-  font-size: 9px;
-  font-weight: 400;
-}
-
-/* CAJA DE OBSERVACIONES: alto mínimo 72px y posibilidad de cambiar altura verticalmente. */
-.inv-notes-field textarea {
-  min-height: 72px;
-  padding: 10px 11px;
-  resize: vertical;
-  font-size: 11px;
-  font-weight: 400;
-}
-
-/* FILA DE ACCIONES DEL MODAL: distribuye Cancelar y Guardar/Agregar en dos columnas. */
-.inv-modal-actions {
-  display: grid;
-  grid-template-columns: 0.8fr 1.4fr;
-  gap: 9px;
-  margin-top: 18px;
-}
-
-/* BOTONES DE MODAL: alto, borde verde, esquinas, alineación y tipografía comunes. */
-.inv-primary-button,
-.inv-secondary-button {
-  display: inline-flex;
-  min-height: 43px;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 0 14px;
-  border: 1px solid #1f672f;
-  border-radius: 10px;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-/* BOTÓN PRINCIPAL GUARDAR/AGREGAR/AJUSTAR: fondo verde #1f672f y texto blanco. */
-.inv-primary-button {
-  color: white;
-  background: #1f672f;
-}
-
-/* BOTÓN SECUNDARIO CANCELAR/VER PRODUCTO: fondo blanco y texto verde. */
-.inv-secondary-button {
-  color: #1f672f;
-  background: white;
-}
-
-/* CAJA FRONT — CARGA DE FOTOGRAFÍA: zona punteada, fondo verde casi blanco e icono verde. */
 .inv-image-upload {
-  display: flex;
-  min-height: 92px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  margin-bottom: 14px;
-  border: 1px dashed #b9cbbc;
-  border-radius: 13px;
-  color: #27833b;
-  background: #f7fbf7;
-  font-size: 11px;
-  font-weight: 700;
+  display: grid;
+  min-height: 96px;
+  place-items: center;
+  margin-bottom: 16px;
+  border: 1px dashed var(--inv-primary-600);
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-primary-700);
+  background: var(--inv-primary-50);
   cursor: pointer;
 }
+.inv-image-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.inv-image-upload img { max-width: 88px; max-height: 88px; object-fit: cover; border-radius: var(--inv-radius-md); }
+.inv-image-error { color: var(--inv-error); }
 
-/* INPUT REAL DE ARCHIVO: se oculta; toda la caja exterior sirve como área clicable. */
-.inv-image-upload input {
+.inv-form-grid,
+.inv-quantity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.inv-form-grid label,
+.inv-quantity-grid label,
+.inv-notes-field {
+  display: grid;
+  gap: 6px;
+  color: var(--inv-gray-900);
+  font-weight: 600;
+}
+.inv-form-grid label.full { grid-column: 1 / -1; }
+.inv-form-grid input,
+.inv-form-grid select,
+.inv-quantity-grid input,
+.inv-notes-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--inv-gray-300);
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-gray-900);
+  background: var(--inv-surface);
+}
+.inv-quantity-grid input:disabled { color: var(--inv-gray-500); background: var(--inv-gray-100); }
+.inv-selected-product { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px; border-radius: var(--inv-radius-md); background: var(--inv-gray-50); }
+.inv-selected-product div { display: grid; }
+.inv-reasons { margin: 16px 0; padding: 0; border: 0; }
+.inv-reasons legend { margin-bottom: 8px; font-weight: 700; }
+.inv-reason-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.inv-reason-grid button { border: 1px solid var(--inv-border); border-radius: var(--inv-radius-md); background: var(--inv-surface); }
+.inv-reason-grid button.active { border-color: var(--inv-primary-700); color: var(--inv-primary-700); background: var(--inv-primary-50); }
+.inv-notes-field textarea { resize: vertical; }
+.inv-modal-actions { justify-content: flex-end; margin-top: 16px; }
+.inv-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--inv-radius-md);
+  color: var(--inv-surface);
+  background: var(--inv-success);
+  box-shadow: var(--inv-shadow-md);
+}
+.inv-toast span { display: grid; width: 24px; height: 24px; place-items: center; border-radius: var(--inv-pill); background: var(--inv-surface); color: var(--inv-success); }
+.inv-toast-mobile { right: 50%; transform: translateX(50%); }
+
+.inv-product-detail-page { min-height: 480px; }
+.inv-detail-heading { justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.inv-detail-heading h1 { margin: 4px 0; }
+.inv-detail-heading p:last-child { margin: 0; color: var(--inv-gray-500); }
+.inv-detail-back { border-color: var(--inv-border); color: var(--inv-primary-700); background: var(--inv-surface); }
+.inv-detail-card { overflow: hidden; }
+.inv-detail-identity { gap: 16px; padding: 24px; }
+.inv-detail-status-row { justify-content: space-between; padding: 16px 24px; border-top: 1px solid var(--inv-border); border-bottom: 1px solid var(--inv-border); }
+.inv-detail-status-ok { color: var(--inv-success); }
+.inv-detail-status-low { color: var(--inv-warning); }
+.inv-detail-data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px; }
+.inv-detail-data-grid div { display: grid; gap: 4px; }
+.inv-detail-stock-note { margin: 0 24px 24px; color: var(--inv-gray-500); }
+.inv-detail-actions { justify-content: flex-end; padding: 16px 24px; border-top: 1px solid var(--inv-border); }
+.inv-detail-history { display: block; margin-top: 16px; padding: 16px 24px; }
+.inv-detail-history-heading { justify-content: space-between; }
+.inv-detail-history-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 0; border-top: 1px solid var(--inv-border); }
+.inv-detail-history-row span,
+.inv-detail-history-row small { color: var(--inv-gray-500); }
+.inv-detail-no-history { margin: 12px 0 0; padding: 24px; }
+
+@media (max-width: 960px) {
+  .inv-native-toolbar { align-items: stretch; flex-direction: column; }
+  .inv-native-search { width: 100%; }
+  .inv-native-grid { grid-template-columns: 1fr; }
+  .inv-detail-data-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .inv-native { padding: 24px 16px; }
+  .inv-native-header { align-items: flex-start; flex-direction: column; }
+  .inv-native-tabs { overflow-x: auto; }
+  .inv-native-tabs button { flex: 0 0 auto; }
+  .inv-product-meta { align-items: flex-start; flex-wrap: wrap; }
+  .inv-product-actions { width: 100%; }
+  .inv-product-actions button { flex: 1; }
+  .inv-detail-heading { align-items: flex-start; flex-direction: column; }
+  .inv-detail-data-grid { grid-template-columns: 1fr; }
+  .inv-native-alert-row { align-items: flex-start; flex-direction: column; }
+  .inv-native-history article { align-items: flex-start; flex-direction: column; }
+  .inv-form-grid,
+  .inv-quantity-grid { grid-template-columns: 1fr; }
+  .inv-form-grid label.full { grid-column: auto; }
+  .inv-modal { align-self: end; max-height: calc(100vh - 16px); border-radius: var(--inv-radius-lg) var(--inv-radius-lg) 0 0; }
+  .inv-sheet-handle { display: block; width: 48px; height: 4px; margin: 0 auto 16px; border-radius: var(--inv-pill); background: var(--inv-gray-300); }
+}
+
+/* ==========================================================
+   MERCASOFT - INTEGRACIÓN VISUAL DEL INVENTARIO
+   Comparte las medidas y colores generales de la aplicación.
+   ========================================================== */
+
+.inv-native {
+
+  /* Reutilizar la paleta general */
+  --inv-primary-700: var(--theme-green-700);
+  --inv-primary-600: var(--theme-green-800);
+  --inv-primary-100: var(--theme-green-100);
+  --inv-primary-50: var(--theme-green-50);
+
+  /* Unificar los botones principales */
+  --inv-cta: var(--theme-green-700);
+  --inv-cta-hover: var(--theme-green-800);
+
+  /* Unificar el fondo */
+  --inv-background: var(--theme-canvas);
+
+  /* Igualar el ancho de las demás páginas */
+  width: min(100%, 1160px);
+  max-width: 1160px;
+
+  min-height: auto;
+
+  margin: 0 auto;
+
+  padding: 24px 30px;
+
+  background: transparent;
+}
+
+/* El encabezado propio se sustituye por BrandHeader */
+.inv-native-header {
   display: none;
 }
 
-/* VISTA PREVIA DE FOTOGRAFÍA: miniatura recortada a 48×48px. */
-.inv-image-upload img {
-  width: 48px;
-  height: 48px;
-  border-radius: 9px;
-  object-fit: cover;
-}
-
-/* TEXTO DE AYUDA DE FOTOGRAFÍA: explica formato y tamaño en gris. */
-.inv-image-upload small {
-  color: #89928b;
-  font-size: 9px;
-  font-weight: 400;
-}
-
-/* CUADRÍCULA DEL FORMULARIO DE ALTA: dos columnas para nombre/código/categoría/cantidades/precio/fecha. */
-.inv-form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 11px;
-}
-
-/* CAMPO ANCHO COMPLETO: nombre del producto ocupa las dos columnas. */
-.inv-form-grid label.full {
-  grid-column: 1 / -1;
-}
-
-/* NOTIFICACIÓN NATIVA: caja verde oscura fija abajo a la derecha tras guardar o mostrar error. */
-.inv-toast {
-  position: fixed;
-  z-index: 120;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: min(420px, calc(100% - 30px));
-  padding: 12px 15px;
-  border-radius: 12px;
-  color: white;
-  background: #12391e;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 22%);
-  font-size: 11px;
-  font-weight: 650;
-}
-
-/* CÍRCULO DE CONFIRMACIÓN: check verde oscuro sobre círculo verde claro. */
-.inv-toast span {
-  display: grid;
-  width: 19px;
-  height: 19px;
-  flex: 0 0 19px;
-  place-items: center;
-  border-radius: 50%;
-  color: #12391e;
-  background: #bfe4c5;
-}
-
-/* POSICIÓN DE NOTIFICACIÓN MÓVIL: centra mensaje encima de la navegación inferior. */
-.inv-toast-mobile {
-  right: auto;
-  bottom: 91px;
-  left: 50%;
-  width: max-content;
-  max-width: calc(100% - 30px);
-  transform: translateX(-50%);
-}
-
-/* ANIMACIÓN DE ENTRADA: el fondo del modal aparece gradualmente. */
-@keyframes inv-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-/* ANIMACIÓN DE ENTRADA: el panel del modal se desliza desde abajo. */
-@keyframes inv-slide-up {
-  from {
-    transform: translateY(22%);
-  }
-}
-
-/* ============================================================
-   SECCIÓN 05 — ADAPTACIÓN A TABLET Y PANTALLAS MEDIANAS
-   Modifica: márgenes del marco móvil, esquinas, posición de
-   ventanas y dimensiones del selector de fotografía desde 700px.
-   ============================================================ */
-/* RESPONSIVE TABLET/DESKTOP: redondea el marco móvil y centra el modal desde 700px. */
-@media (min-width: 700px) {
-  .inv-mobile {
-    min-height: 100dvh;
-    padding: 24px 0;
-  }
-
-  .inv-mobile-frame {
-    min-height: calc(100dvh - 48px);
-    border-radius: 28px;
-  }
-
-  .inv-mobile-bottom-nav {
-    bottom: 24px;
-    border-radius: 0 0 28px 28px;
-  }
-
-  .inv-modal-backdrop {
-    align-items: center;
-  }
-
-  .inv-modal {
-    border-radius: 24px;
-  }
-
-  .inv-image-upload {
-    min-height: 76px;
-  }
-}
-
-/* SECCIÓN 06 — AJUSTES PARA ESCRITORIOS GRANDES (960px o más). */
-/* RESPONSIVE ESCRITORIO: coloca buscador a la izquierda y filtros a la derecha. */
-@media (min-width: 960px) {
-  .inv-native-toolbar {
-    grid-template-columns: minmax(250px, 1fr) auto;
-    align-items: center;
-  }
-}
-
-/* ============================================================
-   SECCIÓN 07 — DISEÑO RESPONSIVE PARA TABLETS Y MÓVILES
-   Modifica: columnas, espacios y distribución del diseño nativo
-   cuando el ancho de pantalla es de 760px o menos.
-   ============================================================ */
-/* RESPONSIVE MÓVIL/TABLET: una columna de productos y encabezado apilado en vista nativa. */
+/* Adaptación para pantallas pequeñas */
 @media (max-width: 760px) {
+
   .inv-native {
-    padding: 20px 16px 28px;
-  }
-
-  .inv-native-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .inv-native-header-actions {
     width: 100%;
+    padding: 24px 16px;
   }
 
-  .inv-native-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .inv-native-alert-row {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 9px;
-  }
-
-  .inv-native-alert-row div {
-    flex-basis: calc(100% - 10px);
-  }
-
-  .inv-native-alert-row p {
-    flex: 1;
-  }
-
-  .inv-native-history article {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .inv-native-history b {
-    grid-row: 2;
-  }
-}
-
-/* SECCIÓN 08 — AJUSTES PARA TELÉFONOS PEQUEÑOS (420px o menos). */
-/* RESPONSIVE TELÉFONO PEQUEÑO: reduce márgenes y oculta el segundo dato de meta. */
-@media (max-width: 420px) {
-  .inv-mobile-content {
-    padding-inline: 14px;
-  }
-
-  .inv-mobile-filters {
-    margin-inline: -14px;
-    padding-inline: 14px;
-  }
-
-  .inv-mobile .inv-product-meta {
-    gap: 8px;
-  }
-
-  .inv-mobile .inv-product-meta div:nth-child(2) {
-    display: none;
-  }
-}
-
-/* ============================================================
-   SECCIÓN 09 — COLORES DE ESTADO Y VALIDACIÓN VISUAL
-   Modifica: color del texto para productos vencidos, próximos a
-   vencer, con fecha futura o sin fecha válida; también el mensaje
-   de error cuando la fotografía no cumple las reglas.
-   ============================================================ */
-/* COLOR DE PRODUCTO VENCIDO: rojo #b42318 para llamar la atención. */
-.inv-due-expired {
-  color: #b42318 !important;
-}
-
-/* COLOR DE VENCIMIENTO PRÓXIMO/HOY: ámbar #a76500. */
-.inv-due-soon {
-  color: #a76500 !important;
-}
-
-/* COLOR DE FECHA FUTURA: verde #276a35. */
-.inv-due-future {
-  color: #276a35 !important;
-}
-
-/* COLOR SIN FECHA/FECHA NO RECONOCIDA: gris #667269. */
-.inv-due-unknown {
-  color: #667269 !important;
-}
-
-/* MENSAJE DE ERROR DE FOTO: rojo #b42318, tamaño 10px y peso seminegrita. */
-.inv-image-error {
-  color: #b42318 !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
 }
