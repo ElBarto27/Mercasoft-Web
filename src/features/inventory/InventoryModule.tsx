@@ -137,7 +137,7 @@ function ProductCard({
   const low = product.stock < product.minimum;
   const dueInfo = getDueDateInfo(product.due);
   return (
-    <article className={mobile ? "inv-m-product-card" : "inv-n-product-card"}>
+    <article className={mobile ? "card inv-m-product-card" : "card inv-n-product-card"}>
       <div className="inv-product-topline">
         <span className="inv-category-tag">{product.category}</span>
         <span className={low ? "inv-stock-pill low" : "inv-stock-pill"}>

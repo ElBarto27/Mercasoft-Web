@@ -166,7 +166,7 @@
 }
 
 .inv-native-tabs {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   padding: 4px;
   border: 1px solid var(--inv-border);
   border-radius: var(--inv-radius-md);
@@ -272,12 +272,10 @@
 .inv-native-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
   flex-wrap: unset;
 }
 
-.inv-n-product-card,
-.inv-m-product-card,
 .inv-native-alert-row,
 .inv-native-history article,
 .inv-detail-card,
@@ -289,7 +287,14 @@
   box-shadow: var(--inv-shadow-sm);
 }
 
-.inv-n-product-card { padding: 16px; }
+.inv-n-product-card,
+.inv-m-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+}
+
 .inv-product-topline,
 .inv-product-copy,
 .inv-product-meta,
@@ -312,7 +317,7 @@
   border-radius: var(--inv-pill);
   color: var(--inv-gray-700);
   background: var(--inv-gray-100);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -324,7 +329,7 @@
   border-radius: var(--inv-pill);
   color: var(--inv-primary-700);
   background: var(--inv-primary-100);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -359,7 +364,14 @@
 }
 
 .inv-product-title { min-width: 0; }
-.inv-product-title h3,
+.inv-product-title h3 {
+  margin: 0;
+  color: var(--inv-gray-900);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .inv-detail-name h2 {
   margin: 0;
   color: var(--inv-gray-900);
@@ -368,22 +380,44 @@
   line-height: 1.4;
 }
 
-.inv-product-title p { margin: 4px 0 0; color: var(--inv-gray-500); }
+.inv-product-title p {
+  margin: 4px 0 0;
+  color: var(--inv-gray-500);
+  font-size: 11px;
+}
 .inv-product-category-mobile { display: none; }
 
 .inv-product-meta {
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--inv-border);
 }
 
 .inv-product-meta div { display: grid; }
-.inv-product-meta span { color: var(--inv-gray-500); font-size: 12px; }
-.inv-product-meta strong { color: var(--inv-gray-900); font-size: 14px; }
-.inv-product-actions { gap: 8px; }
-.inv-adjust-button { color: var(--inv-primary-700); background: var(--inv-primary-50); border-color: var(--inv-primary-100); }
-.inv-view-button { min-width: 44px; }
+.inv-product-meta span { color: var(--inv-gray-500); font-size: 11px; }
+.inv-product-meta strong { color: var(--inv-gray-900); font-size: 13px; }
+.inv-product-actions {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid var(--inv-border);
+}
+.inv-product-actions button {
+  min-width: 0;
+  min-height: 44px;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--inv-primary-600);
+  background: transparent;
+  box-shadow: none;
+  font: 600 12px "Inter:Semi Bold";
+}
+.inv-product-actions button:hover { color: var(--inv-primary-700); }
 
 .inv-due-expired { color: var(--inv-error); }
 .inv-due-soon { color: var(--inv-warning); }
@@ -511,7 +545,7 @@
 .inv-mobile-product-list,
 .inv-mobile-alert-list,
 .inv-mobile-history { display: grid; gap: 12px; }
-.inv-m-product-card { padding: 16px; }
+.inv-m-product-card { padding: 10px; }
 .inv-mobile-empty { padding: 32px 16px; }
 .inv-mobile-empty h3 { margin: 8px 0 4px; }
 .inv-mobile-empty p { margin: 0; }
@@ -726,12 +760,14 @@
 @media (max-width: 960px) {
   .inv-native-toolbar { align-items: stretch; flex-direction: column; }
   .inv-native-search { width: 100%; }
-  .inv-native-grid { grid-template-columns: 1fr; }
   .inv-detail-data-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (max-width: 699px) {
+  .inv-native-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 760px) {
-  .inv-native { padding: 24px 16px; }
   .inv-native-header { align-items: flex-start; flex-direction: column; }
   .inv-native-tabs { overflow-x: auto; }
   .inv-native-tabs button { flex: 0 0 auto; }
@@ -792,7 +828,19 @@
 
   .inv-native {
     width: 100%;
-    padding: 24px 16px;
+    padding: 24px 30px;
   }
 
+}
+
+@media (max-width: 699px) {
+  .inv-native {
+    padding: 16px;
+  }
+}
+
+.inv-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  color: currentColor;
 }

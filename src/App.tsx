@@ -1,6 +1,8 @@
 import { FormEvent, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import SalesModule from "./SalesModule";
 import InventoryModule from "./features/inventory/InventoryModule";
+import { IconBox } from "@tabler/icons-react";
 
 type View =
   | "login"
@@ -146,10 +148,12 @@ function BrandHeader({
   title,
   onBack,
   color = "#123151",
+  icon,
 }: {
   title: string;
   onBack?: () => void;
   color?: string;
+  icon?: ReactNode;
 }) {
   return (
     <header className="brand-header" style={{ backgroundColor: color }}>
@@ -162,6 +166,11 @@ function BrandHeader({
           <button className="icon-button" onClick={onBack} aria-label="Volver">
             <img src={icons.back} alt="" />
           </button>
+        )}
+        {icon && (
+          <span className="inv-brand-icon" aria-hidden="true">
+            {icon}
+          </span>
         )}
         <h1>{title}</h1>
       </div>
@@ -1457,7 +1466,10 @@ export default function App() {
       return (
         <>
           {/* Encabezado compartido con las demás ventanas */}
-          <BrandHeader title="Inventario" />
+          <BrandHeader
+            title="Inventario"
+            icon={<IconBox size={22} stroke={1.8} aria-hidden="true" />}
+          />
 
           {/* Contenido funcional del módulo de inventario */}
           <InventoryModule
