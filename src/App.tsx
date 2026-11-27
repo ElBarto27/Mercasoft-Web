@@ -1,5 +1,8 @@
 import { FormEvent, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import SalesModule from "./SalesModule";
+import InventoryModule from "./features/inventory/InventoryModule";
+import { IconBox } from "@tabler/icons-react";
 
 type View =
   | "login"
@@ -13,6 +16,7 @@ type View =
   | "orders"
   | "order-new"
   | "products"
+  | "inventory"
   | "confirm"
   | "order-detail"
   | "report"
@@ -59,6 +63,7 @@ const icons = {
   home: `${A}/9b4d2.svg`,
   suppliers: `${A}/064dc.svg`,
   orders: `${A}/1c41b.svg`,
+  inventory: `${A}/inventory-box.svg`,
   profile: `${A}/863bf.svg`,
   search: `${A}/557f2.svg`,
   arrow: `${A}/4b776.svg`,
@@ -143,10 +148,12 @@ function BrandHeader({
   title,
   onBack,
   color = "#123151",
+  icon,
 }: {
   title: string;
   onBack?: () => void;
   color?: string;
+  icon?: ReactNode;
 }) {
   return (
     <header className="brand-header" style={{ backgroundColor: color }}>
@@ -160,6 +167,11 @@ function BrandHeader({
             <img src={icons.back} alt="" />
           </button>
         )}
+        {icon && (
+          <span className="inv-brand-icon" aria-hidden="true">
+            {icon}
+          </span>
+        )}
         <h1>{title}</h1>
       </div>
     </header>
@@ -172,6 +184,7 @@ function Navigation({ active, go }: { active: string; go: (view: View) => void }
     { key: "sales", view: "sales", label: "Ventas", icon: icons.orders },
     { key: "suppliers", view: "suppliers", label: "Proveedores", icon: icons.suppliers },
     { key: "orders", view: "orders", label: "Compras", icon: icons.orders },
+    { key: "inventory", view: "inventory", label: "Inventario", icon: icons.inventory },
     { key: "profile", view: "profile", label: "Perfil", icon: icons.profile },
   ];
   return (
@@ -1449,6 +1462,24 @@ export default function App() {
       return <OrdersPage orders={orders} go={setView} selectOrder={setSelectedOrder} />;
     if (view === "order-new") return <NewOrder suppliers={suppliers} go={setView} />;
     if (view === "products") return <ProductsPage go={setView} />;
+    if (view === "inventory") {
+      return (
+        <>
+          {/* Encabezado compartido con las demás ventanas */}
+          <BrandHeader
+            title="Inventario"
+            icon={<IconBox size={22} stroke={1.8} aria-hidden="true" />}
+          />
+
+          {/* Contenido funcional del módulo de inventario */}
+          <InventoryModule
+            mode="native"
+            onExit={() => setView("home")}
+            onProfile={() => setView("profile")}
+          />
+        </>
+      );
+    }
     if (view === "confirm")
       return (
         <ConfirmOrder
