@@ -236,7 +236,7 @@ function Search({
 }
 
 function Status({ value }: { value: string }) {
-  const slug = value.toLowerCase().replace(/ /g, "-");
+  const slug = value.toLowerCase().replaceAll(" ", "-");
   return (
     <span className={`status status-${slug}`}>
       <i />
