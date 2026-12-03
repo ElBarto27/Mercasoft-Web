@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Codificación de caracteres UTF-8 para soportar tildes y caracteres en español -->
+  <meta charset="UTF-8">
+  <!-- Configuración de vista responsiva para adaptarse a distintos anchos de pantalla -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>MERCASOFT - Proveedores y Órdenes de Compra</title>
+  <!-- Preconexión a servidores de Google Fonts para mejorar tiempos de carga -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Carga de la tipografía Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Librería de íconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Hoja de estilos principal (sube un nivel desde /html hacia /css) -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Contenedor principal de la aplicación web -->
+  <div class="app-container">
+    <!-- Barra lateral izquierda de navegación -->
+    <aside class="sidebar">
+      <!-- Marca o logotipo del sistema -->
+      <div class="brand">
+        <i data-lucide="box"></i>
+        <span>MERCASOFT</span>
+      </div>
+      <!-- Menú de navegación entre vistas -->
+      <ul class="nav-list">
+        <li class="nav-item active" data-nav="suppliers">
+          <a href="#proveedores"><i data-lucide="users"></i> Proveedores</a>
+        </li>
+        <li class="nav-item" data-nav="orders">
+          <a href="#ordenes"><i data-lucide="shopping-cart"></i> Órdenes de Compra</a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Contenedor derecho (cabecera superior + área de contenido) -->
+    <div class="main-wrapper">
+      <!-- Cabecera superior con buscador global y acceso rápido -->
+      <header class="top-header">
+        <!-- Caja de búsqueda en tiempo real -->
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="searchInput" placeholder="Buscar por nombre, NIT, contacto o ID...">
+        </div>
+        <!-- Información del usuario y botón rápido para alternar vistas -->
+        <div class="user-profile">
+          <button class="btn-secondary header-orders-btn" id="headerSwitchBtn" type="button">
+            <i data-lucide="shopping-cart" style="width:15px;height:15px;"></i>
+            <span>Ir a Órdenes de Compra</span>
+          </button>
+          <div class="avatar">A</div>
+          <span class="user-name">Administrador</span>
+        </div>
+      </header>
+
+      <!-- Área dinámica donde se muestran las vistas y alertas generales -->
+      <main class="content-area">
+        <!-- Caja de alertas globales de la página (éxito o avisos generales) -->
+        <div id="alertBox" class="alert-box" style="display: none;"></div>
+
+        <!-- SECCIÓN 1: MÓDULO DE PROVEEDORES -->
+        <section id="suppliersView">
+          <!-- Encabezado de la vista de proveedores -->
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Proveedores</h1>
+              <p class="page-subtitle">Gestión de proveedores, NIT automático y clasificación de productos</p>
+            </div>
+            <!-- Botones de acción principal de proveedores -->
+            <div class="header-actions">
+              <button class="btn-secondary" id="goToOrdersFromPageBtn" type="button">
+                <i data-lucide="file-text" style="width:15px;height:15px;"></i> Órdenes de Compra
+              </button>
+              <button class="btn-primary" id="openModalBtn" type="button">
+                <i data-lucide="plus"></i> Nuevo proveedor
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta contenedora de la tabla y la paginación -->
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre / Empresa</th>
+                    <th>NIT</th>
+                    <th>Contacto</th>
+                    <th>Teléfono</th>
+                    <th>Tipo de Productos</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <!-- Cuerpo de la tabla llenado dinámicamente desde JavaScript -->
+                <tbody id="suppliersTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Pie de tabla con conteo de registros y controles de página -->
+            <div class="pagination-footer">
+              <span class="showing-text" id="showingCount">Cargando...</span>
+              <div class="pagination-controls">
+                <button class="page-btn" id="prevPageBtn" type="button"><i data-lucide="chevron-left"></i></button>
+                <span class="page-info" id="pageIndicator">Página 1 de 1</span>
+                <button class="page-btn" id="nextPageBtn" type="button"><i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: VENTANA DE ÓRDENES DE COMPRA -->
+        <section id="ordersView" style="display: none;">
+          <!-- Encabezado de la vista de órdenes de compra -->
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Órdenes de Compra</h1>
+              <p class="page-subtitle">Creación, seguimiento de estados y cálculos automáticos</p>
+            </div>
+            <!-- Botones para volver a proveedores o crear nueva orden -->
+            <div class="header-actions">
+              <button class="btn-secondary" id="backToSuppliersBtn" type="button">
+                <i data-lucide="arrow-left" style="width:15px;height:15px;"></i> Volver a Proveedores
+              </button>
+              <button class="btn-primary" id="openOrderModalBtn" type="button">
+                <i data-lucide="plus"></i> Crear orden de compra
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra de filtro por estado de la orden -->
+          <div class="filters-bar">
+            <select id="orderStatusFilter">
+              <option value="ALL">Todos los estados</option>
+              <option value="Enviada">Enviada</option>
+              <option value="Recibida">Recibida</option>
+              <option value="Cerrada">Cerrada</option>
+            </select>
+          </div>
+
+          <!-- Cuadrícula de tarjetas de órdenes de compra -->
+          <div id="ordersCardsGrid" class="orders-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRAR / EDITAR PROVEEDOR -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="modalTitle">Registrar Nuevo Proveedor</h3>
+        <button class="close-btn" id="closeModalBtn" type="button">&times;</button>
+      </div>
+      <!-- novalidate permite que JavaScript controle y muestre los errores dentro del modal -->
+      <form id="providerForm" novalidate>
+        <!-- Guarda el índice del proveedor cuando se está editando; vacío si es nuevo -->
+        <input type="hidden" id="provEditIndex" value="">
+        <!-- Contenedor de error interno del formulario de proveedor -->
+        <div id="providerFormError" class="alert-box alert-error" style="display: none; margin: 14px 20px 0;"></div>
+        <div class="modal-body form-grid">
+          <div class="form-group">
+            <label>Nombre del Proveedor / Empresa *</label>
+            <input type="text" id="provNombre" placeholder="Ej. Lácteos del Valle">
+          </div>
+          <div class="form-group">
+            <label>NIT*</label>
+            <input type="text" id="provNit" placeholder="Ej. 900555666">
+          </div>
+          <div class="form-group">
+            <label>Persona de Contacto *</label>
+            <input type="text" id="provContacto" placeholder="Ej. Carlos Pérez">
+          </div>
+          <div class="form-group">
+            <label>Teléfono *</label>
+            <input type="text" id="provTelefono" placeholder="Ej. 3187778899">
+          </div>
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input type="email" id="provEmail" placeholder="contacto@empresa.com">
+          </div>
+          <div class="form-group">
+            <label>Tipo de Productos *</label>
+            <select id="provProductType">
+              <option value="">Seleccione categoría...</option>
+              <option value="Lácteos">1. Lácteos</option>
+              <option value="Huevos">2. Huevos</option>
+              <option value="Frutas / Hierbas">3. Frutas / Hierbas</option>
+              <option value="Verduras / Tubérculos">4. Verduras / Tubérculos</option>
+              <option value="Carnes / Congelados">5. Carnes / Congelados</option>
+              <option value="Panadería / Arepas">6. Panadería / Arepas</option>
+              <option value="Granos">7. Granos</option>
+              <option value="Pastas">8. Pastas</option>
+              <option value="Harinas / Mezclas">9. Harinas / Mezclas</option>
+              <option value="Aceites / Grasas">10. Aceites / Grasas</option>
+              <option value="Azúcar / Endulzantes">11. Azúcar / Endulzantes</option>
+              <option value="Enlatados / Conservas">12. Enlatados / Conservas</option>
+              <option value="Salsas / Aderezos">13. Salsas / Aderezos</option>
+              <option value="Condimentos / Especias">14. Condimentos / Especias</option>
+              <option value="Galletas / Ponqués">15. Galletas / Ponqués</option>
+              <option value="Gaseosas / Jugos">16. Gaseosas / Jugos</option>
+              <option value="Agua / Hidratantes">17. Agua / Hidratantes</option>
+              <option value="Licores / Cervezas">18. Licores / Cervezas</option>
+              <option value="Snacks">19. Snacks</option>
+              <option value="Dulces / Chocolates">20. Dulces / Chocolates</option>
+              <option value="Aseo">21. Aseo</option>
+              <option value="Cuidado personal">22. Cuidado personal</option>
+              <option value="Mascotas">23. Mascotas</option>
+              <option value="Cigarros">24. Cigarros</option>
+              <option value="Otro">25. Otro</option>
+            </select>
+          </div>
+          <!-- Campo adicional que aparece solo si se selecciona "Otro" -->
+          <div class="form-group" id="otroTipoGroup" style="display: none;">
+            <label>Especifique el tipo de producto *</label>
+            <input type="text" id="provOtroTipo" placeholder="Escriba la categoría personalizada...">
+          </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <select id="provEstado">
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Proveedor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE DEL PROVEEDOR -->
+  <div class="modal-overlay" id="detailModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Detalle del Proveedor</h3>
+        <button class="close-btn" id="closeDetailModalBtn" type="button">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer" id="detailModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREAR / EDITAR ORDEN DE COMPRA -->
+  <div class="modal-overlay" id="orderModalOverlay">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">Crear Orden de Compra</h3>
+        <button class="close-btn" id="closeOrderModalBtn" type="button">&times;</button>
+      </div>
+      <!-- novalidate para mostrar todos los errores dentro del mismo formulario -->
+      <form id="orderForm" novalidate>
+        <!-- Guarda el índice de la orden al editar; vacío si es una orden nueva -->
+        <input type="hidden" id="orderEditIndex" value="">
+        <!-- Contenedor de error interno del formulario de orden de compra (evita que salga atrás) -->
+        <div id="orderFormError" class="alert-box alert-error" style="display: none; margin: 14px 20px 0;"></div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Proveedor Activo *</label>
+              <select id="orderProviderSelect"></select>
+            </div>
+            <div class="form-group">
+              <label>Fecha de Solicitud *</label>
+              <input type="date" id="orderDate">
+            </div>
+            <div class="form-group">
+              <label>Fecha Estimada de Entrega *</label>
+              <input type="date" id="orderDeliveryDate">
+            </div>
+          </div>
+
+          <!-- Aviso si el proveedor no tiene catálogo cargado -->
+          <div id="catalogNotice" class="alert-box alert-error" style="display: none; margin-top: 8px;"></div>
+
+          <!-- Sección de productos agregados a la orden -->
+          <div class="items-section">
+            <div class="items-header">
+              <strong>Productos de la Orden</strong>
+              <button type="button" class="btn-secondary" id="addItemBtn">+ Agregar producto</button>
+            </div>
+            <!-- Filas de productos generadas dinámicamente -->
+            <div id="orderItemsContainer"></div>
+          </div>
+
+          <!-- Vista previa en tiempo real del total de la orden -->
+          <div class="order-total-box" id="orderTotalPreview">
+            Total General: $0
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelOrderModalBtn">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Orden de Compra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE DE ORDEN DE COMPRA -->
+  <div class="modal-overlay" id="orderDetailModalOverlay">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Detalle de Orden de Compra</h3>
+        <button class="close-btn" id="closeOrderDetailModalBtn" type="button">&times;</button>
+      </div>
+      <div class="modal-body" id="orderDetailModalBody"></div>
+      <div class="modal-footer" id="orderDetailFooter"></div>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
